@@ -20,6 +20,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/icono.png" />
   <link rel="apple-touch-icon" href="assets/icono.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,700;1,700&family=Hanken+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" />
   <style>
     :root {
       /* Marca: fondo azul marino del logo, botones con el azul del banner y crema de las cartas */
@@ -37,17 +39,18 @@
       --green-soft: #dcefdc;
       --danger: #b83227;
       --danger-soft: #fbe0da;
-      /* Colores exactos de las cartas físicas del PDF */
-      --paper: #faf7eb;
+      /* Colores de las cartas físicas */
+      --paper: #faf6ec;
       --ink: #1d1d1c;
-      --desc-wave: #82b586;
-      --desc-dark: #5a7e5d;
-      --frase-wave: #8fc9e5;
-      --frase-dark: #547d96;
-      --emote-wave: #f6c38e;
-      --emote-dark: #d29056;
+      --desc-wave: #86b090;
+      --desc-dark: #608068;
+      --frase-wave: #88c3e2;
+      --frase-dark: #558197;
+      --emote-wave: #f8ca9d;
+      --emote-dark: #d19968;
       --radius: 20px;
-      --font: "Avenir Next", "Nunito", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-card: "Asap", "Hanken Grotesk", sans-serif;
+      --font: "HK Grotesk", "Hanken Grotesk", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -227,6 +230,8 @@
       border: 1px solid rgba(0, 0, 0, 0.08);
     }
     .mini-card svg { display: block; width: 100%; height: 15px; }
+    .mini-card .mini-lbl { font-family: var(--font-card); font-style: italic; }
+    .mini-card img { display: block; width: 86%; height: auto; margin: 3px auto 0; }
     .mini-card .mini-lbl {
       font-size: 0.62rem;
       font-weight: 900;
@@ -482,19 +487,20 @@
     }
     .card-wave-svg {
       width: 100%;
-      height: 34px;
+      height: 44px;
       display: block;
     }
     .card-deck-tag {
       position: absolute;
-      top: 7px;
-      left: 13px;
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
+      top: 8px;
+      left: 14px;
+      font-family: var(--font-card);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: #faf7eb;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      color: var(--paper);
       line-height: 1;
     }
 
@@ -510,8 +516,8 @@
     }
 
     .card-title-slot {
-      font-size: 0.98rem;
-      font-weight: 800;
+      font-size: 1.12rem;
+      font-weight: 700;
       line-height: 1.15;
     }
     .card-title-slot.masked {
@@ -522,6 +528,9 @@
       opacity: 0.62;
     }
 
+    .clue-emotes-img { display: block; width: min(100%, 300px); height: auto; margin: 0 auto; }
+    .history-item img { height: 26px; width: auto; border-radius: 6px; }
+
     .clue-emotes {
       font-size: clamp(2.4rem, 9vw, 3.2rem);
       letter-spacing: 0.18em;
@@ -530,15 +539,15 @@
     }
 
     .clue-desc {
-      font-size: clamp(0.9rem, 3.6vw, 1.02rem);
-      font-weight: 600;
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+      font-weight: 400;
       line-height: 1.38;
       color: var(--ink);
     }
 
     .clue-quote {
-      font-size: clamp(1rem, 4.2vw, 1.2rem);
-      font-weight: 700;
+      font-size: clamp(1.1rem, 4.7vw, 1.35rem);
+      font-weight: 400;
       font-style: italic;
       line-height: 1.35;
       color: var(--ink);
@@ -570,8 +579,9 @@
       width: 100%;
       background: var(--emote-wave);
       color: var(--ink);
-      font-weight: 900;
-      font-size: 0.98rem;
+      font-family: var(--font-card);
+      font-weight: 700;
+      font-size: 1.08rem;
       padding: 7px 12px;
       text-align: center;
       border-top: 2px solid var(--emote-dark);
@@ -916,7 +926,7 @@
 
     @media (max-height: 670px) {
       #screenGame { padding: 9px; gap: 6px; }
-      .card-wave-svg { height: 26px; }
+      .card-wave-svg { height: 34px; }
       .phys-card-body { min-height: 92px; padding: 7px 12px 11px; gap: 4px; }
       .opt-btn { min-height: 43px; padding: 8px 12px; font-size: 0.9rem; }
       .options-grid { gap: 5px; }
@@ -944,22 +954,22 @@
       </div>
 
       <h2 class="hero-title">¿Cuántas películas y series aciertas en 60 segundos?</h2>
-      <p class="hero-sub">Las <strong>174 cartas físicas oficiales</strong> de Taquillazosss: Emotes, Descripciones (sin tabúes) y Frases míticas.</p>
+      <p class="hero-sub">Las <strong>cartas oficiales</strong> de Taquillazosss: Emotes, Descripciones (sin tabúes) y Frases míticas.</p>
 
       <div class="deck-preview" aria-hidden="true">
         <div class="mini-card">
-          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#f6c38e"/></svg>
-          <div class="mini-lbl" style="color:#d29056;">Emotes</div>
-          <div class="mini-sample">🎩 🐰 🃏</div>
+          <svg viewBox="0 0 189.5 48" preserveAspectRatio="none"><path d="M203.3,8.3C202.7,9.7 202.0,11.0 201.5,12.4C197.9,22.0 191.5,28.4 183.5,32.9C181.5,34.1 179.4,35.2 177.3,35.9C159.4,42.2 141.4,45.6 123.3,42.4C112.0,40.4 100.8,37.9 89.3,36.9C78.2,36.0 66.9,36.5 55.7,36.7C43.7,36.8 31.7,37.4 20.2,33.9C9.6,30.7 -1.6,28.8 -8.4,19.0C-11.1,15.2 -13.4,7.7 -13.4,2.8C-13.5,-2.4 -10.6,-10.9 -7.0,-20.0C-2.9,-27.0 0.2,-29.5 6.0,-32.5C24.5,-42.0 43.6,-42.1 63.1,-41.5C76.2,-41.1 89.4,-42.1 102.5,-41.8C115.1,-41.4 127.7,-40.0 140.3,-39.3C143.4,-39.1 146.6,-39.7 149.7,-39.8C156.9,-39.9 164.2,-40.9 171.2,-39.8C179.4,-38.6 187.2,-35.0 193.9,-29.6C202.5,-22.6 205.8,-12.4 205.0,0.0C204.9,0.8 204.9,1.5 204.9,2.3C204.3,4.3 203.8,6.3 203.3,8.3Z" fill="#f8ca9d"/></svg>
+          <div class="mini-lbl" style="color:#d19968;">Emotes</div>
+          <img src="assets/emotes/E01.webp" width="588" height="180" alt="" />
         </div>
         <div class="mini-card">
-          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#82b586"/></svg>
-          <div class="mini-lbl" style="color:#5a7e5d;">Descripción</div>
+          <svg viewBox="0 0 189.5 48" preserveAspectRatio="none"><path d="M203.3,8.3C202.7,9.7 202.0,11.0 201.5,12.4C197.9,22.0 191.5,28.4 183.5,32.9C181.5,34.1 179.4,35.2 177.3,35.9C159.4,42.2 141.4,45.6 123.3,42.4C112.0,40.4 100.8,37.9 89.3,36.9C78.2,36.0 66.9,36.5 55.7,36.7C43.7,36.8 31.7,37.4 20.2,33.9C9.6,30.7 -1.6,28.8 -8.4,19.0C-11.1,15.2 -13.4,7.7 -13.4,2.8C-13.5,-2.4 -10.6,-10.9 -7.0,-20.0C-2.9,-27.0 0.2,-29.5 6.0,-32.5C24.5,-42.0 43.6,-42.1 63.1,-41.5C76.2,-41.1 89.4,-42.1 102.5,-41.8C115.1,-41.4 127.7,-40.0 140.3,-39.3C143.4,-39.1 146.6,-39.7 149.7,-39.8C156.9,-39.9 164.2,-40.9 171.2,-39.8C179.4,-38.6 187.2,-35.0 193.9,-29.6C202.5,-22.6 205.8,-12.4 205.0,0.0C204.9,0.8 204.9,1.5 204.9,2.3C204.3,4.3 203.8,6.3 203.3,8.3Z" fill="#86b090"/></svg>
+          <div class="mini-lbl" style="color:#608068;">Descripción</div>
           <div class="mini-sample">Sin tabúes</div>
         </div>
         <div class="mini-card">
-          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#8fc9e5"/></svg>
-          <div class="mini-lbl" style="color:#547d96;">Frase</div>
+          <svg viewBox="0 0 189.5 48" preserveAspectRatio="none"><path d="M203.3,8.3C202.7,9.7 202.0,11.0 201.5,12.4C197.9,22.0 191.5,28.4 183.5,32.9C181.5,34.1 179.4,35.2 177.3,35.9C159.4,42.2 141.4,45.6 123.3,42.4C112.0,40.4 100.8,37.9 89.3,36.9C78.2,36.0 66.9,36.5 55.7,36.7C43.7,36.8 31.7,37.4 20.2,33.9C9.6,30.7 -1.6,28.8 -8.4,19.0C-11.1,15.2 -13.4,7.7 -13.4,2.8C-13.5,-2.4 -10.6,-10.9 -7.0,-20.0C-2.9,-27.0 0.2,-29.5 6.0,-32.5C24.5,-42.0 43.6,-42.1 63.1,-41.5C76.2,-41.1 89.4,-42.1 102.5,-41.8C115.1,-41.4 127.7,-40.0 140.3,-39.3C143.4,-39.1 146.6,-39.7 149.7,-39.8C156.9,-39.9 164.2,-40.9 171.2,-39.8C179.4,-38.6 187.2,-35.0 193.9,-29.6C202.5,-22.6 205.8,-12.4 205.0,0.0C204.9,0.8 204.9,1.5 204.9,2.3C204.3,4.3 203.8,6.3 203.3,8.3Z" fill="#88c3e2"/></svg>
+          <div class="mini-lbl" style="color:#558197;">Frase</div>
           <div class="mini-sample">«Cita mítica»</div>
         </div>
       </div>
@@ -974,19 +984,19 @@
         <div class="chip-grid" id="categoryGroup">
           <button type="button" class="chip active" data-cat="all">
             <span>🎬 Mezclado</span>
-            <small>Las 174 cartas</small>
+            <small>Todas las cartas</small>
           </button>
           <button type="button" class="chip" data-cat="emotes">
             <span>🎭 Emotes</span>
-            <small>58 cartas naranjas</small>
+            <small>Cartas naranjas</small>
           </button>
           <button type="button" class="chip" data-cat="descripcion">
             <span>📝 Descripción</span>
-            <small>57 cartas verdes</small>
+            <small>Cartas verdes</small>
           </button>
           <button type="button" class="chip" data-cat="frase">
             <span>💬 Frase</span>
-            <small>59 cartas azules</small>
+            <small>Cartas azules</small>
           </button>
         </div>
       </div>
@@ -1056,8 +1066,8 @@
       <div class="play-stage">
         <div class="phys-card" id="physCard">
           <div class="card-wave-wrap">
-            <svg class="card-wave-svg" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true">
-              <path id="cardWavePath" d="M0,0 L400,0 L400,32 C335,52 265,24 195,38 C120,52 55,28 0,38 Z" fill="#82b586" />
+            <svg class="card-wave-svg" viewBox="0 0 189.5 48" preserveAspectRatio="none" aria-hidden="true">
+              <path id="cardWavePath" d="M203.3,8.3C202.7,9.7 202.0,11.0 201.5,12.4C197.9,22.0 191.5,28.4 183.5,32.9C181.5,34.1 179.4,35.2 177.3,35.9C159.4,42.2 141.4,45.6 123.3,42.4C112.0,40.4 100.8,37.9 89.3,36.9C78.2,36.0 66.9,36.5 55.7,36.7C43.7,36.8 31.7,37.4 20.2,33.9C9.6,30.7 -1.6,28.8 -8.4,19.0C-11.1,15.2 -13.4,7.7 -13.4,2.8C-13.5,-2.4 -10.6,-10.9 -7.0,-20.0C-2.9,-27.0 0.2,-29.5 6.0,-32.5C24.5,-42.0 43.6,-42.1 63.1,-41.5C76.2,-41.1 89.4,-42.1 102.5,-41.8C115.1,-41.4 127.7,-40.0 140.3,-39.3C143.4,-39.1 146.6,-39.7 149.7,-39.8C156.9,-39.9 164.2,-40.9 171.2,-39.8C179.4,-38.6 187.2,-35.0 193.9,-29.6C202.5,-22.6 205.8,-12.4 205.0,0.0C204.9,0.8 204.9,1.5 204.9,2.3C204.3,4.3 203.8,6.3 203.3,8.3Z" fill="#86b090" />
             </svg>
             <span id="cardDeckTag" class="card-deck-tag">DESCRIPCIÓN</span>
           </div>
@@ -1145,7 +1155,7 @@
         <div class="store-promo-body">
           <div class="store-promo-tag">🎲 Edición física de mesa · Multigames Studio</div>
           <h4 class="store-promo-title">¿Te has quedado con ganas de jugarlo en mesa con amigos?</h4>
-          <p class="store-promo-desc">Llévate el juego físico oficial de <strong>Taquillazosss</strong> con sus 174 cartas de Emotes, Descripciones y Frases.</p>
+          <p class="store-promo-desc">Llévate el juego físico oficial de <strong>Taquillazosss</strong> con sus cartas de Emotes, Descripciones y Frases.</p>
           <a class="store-cta" href="https://multigamesstudio.com/products/aaa" target="_blank" rel="noopener noreferrer">🍿 Ver Taquillazosss en Multigames Studio →</a>
         </div>
       </div>
@@ -1176,9 +1186,9 @@
     const STORAGE_KEY_NICK = "taquillazosss_last_nick_v1";
 
     const DECK_STYLES = {
-      descripcion: { wave: "#82b586", dark: "#5a7e5d", label: "DESCRIPCIÓN" },
-      frase:       { wave: "#8fc9e5", dark: "#547d96", label: "FRASE" },
-      emotes:      { wave: "#f6c38e", dark: "#d29056", label: "EMOTES" }
+      descripcion: { wave: "#86b090", dark: "#608068", label: "DESCRIPCIÓN" },
+      frase:       { wave: "#88c3e2", dark: "#558197", label: "FRASE" },
+      emotes:      { wave: "#f8ca9d", dark: "#d19968", label: "EMOTES" }
     };
 
     const CAT_NAMES = {
@@ -1188,7 +1198,7 @@
       frase: "Frase"
     };
 
-    // 174 cartas oficiales extraídas del PDF CARTAS - TAQUILLAZOS (57 descripciones verificadas sin palabras prohibidas)
+    // Cartas del juego físico
     const CARDS = [{"id":"D01","category":"descripcion","title":"21 Blackjack","clue":"Un grupo de estudiantes brillantes del MIT liderados por un profesor de matemáticas viaja a Las Vegas para ganar fortunas contando jugadas en la mesa del veintiuno.","pdfPage":1,"taboo":["Cartas","Trampa","Casino"]},{"id":"D02","category":"descripcion","title":"Aladín","clue":"Un joven ladrón callejero de Agrabah encuentra una lámpara mágica con un ser azul que concede tres deseos y le ayuda a conquistar a la hija del sultán.","pdfPage":3,"taboo":["Genio","Alfombra","Princesa"]},{"id":"D03","category":"descripcion","title":"American History X","clue":"Un exmiembro de una banda supremacista blanca sale de prisión arrepentido e intenta evitar que su hermano menor siga sus mismos pasos violentos.","pdfPage":5,"taboo":["Bordillo","Odio","Neonazi"]},{"id":"D04","category":"descripcion","title":"Atrápame si puedes","clue":"Un jovencísimo falsificador de cheques se hace pasar por médico, abogado y comandante aéreo mientras un agente del FBI lo persigue por todo el mundo.","pdfPage":7,"taboo":["Piloto","Estafa","Mentira"]},{"id":"D05","category":"descripcion","title":"Castle","clue":"Un famoso autor de novelas de misterio colabora con una detective de Nueva York para resolver crímenes inspirados en sus libros.","pdfPage":9,"taboo":["Escritor","Policía","Asesinato"]},{"id":"D06","category":"descripcion","title":"La purga","clue":"En un Estados Unidos distópico, durante doce horas al año se suspenden las leyes y cualquier ciudadano puede cometer todo tipo de delitos sin castigo.","pdfPage":11,"taboo":["Asesinato","Legal","Noche"]},{"id":"D07","category":"descripcion","title":"El fundador","clue":"Un ambicioso vendedor de batidoras descubre un revolucionario restaurante de hamburguesas en California y acaba arrebatando el imperio a sus dos hermanos creadores.","pdfPage":13,"taboo":["McDonald’s","Comida rápida","Americana"]},{"id":"D08","category":"descripcion","title":"Joker","clue":"Un cómico solitario y marginado de Gotham cae en la locura y se convierte en el símbolo del caos con su inconfundible maquillaje y carcajada.","pdfPage":15,"taboo":["Batman","Villano","Payaso"]},{"id":"D09","category":"descripcion","title":"El príncipe de Bel Air","clue":"Un chico callejero de Filadelfia se muda a la lujosa mansión de unos familiares ricos en California, chocando con su elegante estilo de vida.","pdfPage":17,"taboo":["Tíos","Will Smith","Los Ángeles"]},{"id":"D10","category":"descripcion","title":"La sociedad de la nieve","clue":"En 1972, un equipo uruguayo de rugby se estrella en plena cordillera nevada y los supervivientes deben resistir al frío extremo para volver a casa.","pdfPage":19,"taboo":["Los Andes","Avión","Accidente"]},{"id":"D11","category":"descripcion","title":"Friends","clue":"Seis jóvenes veinteañeros de Manhattan comparten piso, romances y disparatadas situaciones cotidianas en el sofá del Central Perk.","pdfPage":21,"taboo":["Amigos","Comedia","Café"]},{"id":"D12","category":"descripcion","title":"Grease","clue":"Tras un romance de verano, Danny y Sandy se reencuentran en el instituto Rydell entre chaquetas de cuero, bailes de los años cincuenta y canciones pegadizas.","pdfPage":23,"taboo":["Coche","Musical","Animadoras"]},{"id":"D13","category":"descripcion","title":"Harry Potter","clue":"Un niño huérfano descubre al cumplir once años que debe asistir al colegio Hogwarts para aprender hechizos y enfrentarse al temido Voldemort.","pdfPage":25,"taboo":["Cicatriz","Varita","Magia"]},{"id":"D14","category":"descripcion","title":"Interstellar","clue":"Un antiguo astronauta abandona a su hija en una Tierra agonizante para cruzar un agujero de gusano en busca de un nuevo planeta habitable.","pdfPage":27,"taboo":["Espacio","Tiempo","Sacrificio"]},{"id":"D15","category":"descripcion","title":"Intocable","clue":"Un aristócrata tetrapléjico contrata como cuidador a un joven de los suburbios de París y entre ambos surge un vínculo inolvidable lleno de humor.","pdfPage":29,"taboo":["Silla de ruedas","Rico","Amistad"]},{"id":"D16","category":"descripcion","title":"IT","clue":"Un grupo de chavales de Derry, el Club de los Perdedores, se enfrenta cada veintisiete años a una criatura ancestral que adopta la forma de Pennywise.","pdfPage":31,"taboo":["Globo","Niños","Payaso"]},{"id":"D17","category":"descripcion","title":"Indiana Jones","clue":"Un intrépido profesor universitario con sombrero y látigo recorre ruinas antiguas buscando reliquias sagradas antes de que caigan en manos enemigas.","pdfPage":33,"taboo":["Arqueólogo","Templo","Serpientes"]},{"id":"D18","category":"descripcion","title":"La gran apuesta","clue":"Varios inversores excéntricos predicen el colapso hipotecario de 2008 en Estados Unidos y deciden operar contra los grandes bancos de Wall Street.","pdfPage":35,"taboo":["Dinero","Bolsa","Casas"]},{"id":"D19","category":"descripcion","title":"Pretty Woman","clue":"Un millonario de negocios contrata a una joven de Hollywood Boulevard para que lo acompañe durante una semana de eventos y cenas en Beverly Hills.","pdfPage":37,"taboo":["Lujo","Romance","Moda"]},{"id":"D20","category":"descripcion","title":"La lista de Schindler","clue":"Un empresario alemán aprovecha su fábrica en Cracovia durante la Segunda Guerra Mundial para salvar la vida de más de mil judíos polacos.","pdfPage":39,"taboo":["Rojo","Nazis","Dictador"]},{"id":"D21","category":"descripcion","title":"Los juegos del hambre","clue":"En el futuro distópico de Panem, Katniss Everdeen se ofrece voluntaria para competir en un torneo televisado a muerte contra otros veintitrés jóvenes.","pdfPage":41,"taboo":["Sinsajo","Arco","Distritos"]},{"id":"D22","category":"descripcion","title":"Lost","clue":"Los supervivientes del vuelo Oceanic 815 quedan atrapados en un misterioso territorio tropical lleno de búnkeres, humo negro y secretos sobrenaturales.","pdfPage":43,"taboo":["Isla","Accidente","Avión"]},{"id":"D23","category":"descripcion","title":"Niños grandes","clue":"Cinco antiguos compañeros de baloncesto de infancia se reencuentran décadas después en una casa junto al lago con sus familias para pasar un fin de semana disparatado.","pdfPage":45,"taboo":["Padres","Amistad","Comedia"]},{"id":"D24","category":"descripcion","title":"Peaky Blinders","clue":"En la Birmingham de posguerra, Thomas Shelby lidera una peligrosa banda familiar reconocible por sus boinas con cuchillas cosidas en la visera.","pdfPage":47,"taboo":["Gángster","Belfast","Caballos"]},{"id":"D25","category":"descripcion","title":"Pinocho","clue":"Un anciano carpintero llamado Geppetto talla una marioneta que cobra vida gracias a un hada y sueña con convertirse en un niño de verdad.","pdfPage":49,"taboo":["Nariz","Mentira","Madera"]},{"id":"D26","category":"descripcion","title":"Prison Break","clue":"Un ingeniero se deja encerrar deliberadamente en Fox River llevando el plano del edificio escondido en la piel para rescatar a su hermano inocente.","pdfPage":51,"taboo":["Tatuajes","Fuga","Cárcel"]},{"id":"D27","category":"descripcion","title":"Ratatouille","clue":"Un pequeño roedor con un olfato extraordinario se esconde bajo el gorro de un joven torpe para cocinar en el mejor restaurante francés.","pdfPage":53,"taboo":["Ratón","Chef","París"]},{"id":"D28","category":"descripcion","title":"Rick y Morty","clue":"Un genio alcohólico y cínico arrastra a su nervioso nieto a través de dimensiones paralelas y planetas absurdos en una nave espacial casera.","pdfPage":55,"taboo":["Ciencia","Abuelo","Portales"]},{"id":"D29","category":"descripcion","title":"Sharknado","clue":"Un fenómeno meteorológico descomunal levanta miles de escualos hambrientos del océano y los hace llover sobre Los Ángeles.","pdfPage":57,"taboo":["Motosierra","Tiburón","Tornado"]},{"id":"D30","category":"descripcion","title":"Shutter Island","clue":"En 1954, un agente federal viaja a un remoto psiquiátrico rodeado de mar para investigar la extraña desaparición de una paciente.","pdfPage":59,"taboo":["Fantasma","Isla","Policía"]},{"id":"D31","category":"descripcion","title":"Siempre a tu lado Hachiko","clue":"Un profesor universitario adopta a un cachorro de raza akita que lo acompaña a diario al tren y sigue yendo al andén durante años tras su muerte.","pdfPage":61,"taboo":["Estación","Perro","Espera"]},{"id":"D32","category":"descripcion","title":"Suits","clue":"Un joven con memoria fotográfica pero sin título universitario consigue entrar en un prestigioso bufete de Manhattan junto al brillante Harvey Specter.","pdfPage":63,"taboo":["Abogado","Harvard","Traje"]},{"id":"D33","category":"descripcion","title":"The Office","clue":"Falso documental sobre el día a día de los empleados de la papelera Dunder Mifflin en Scranton, soportando las ocurrencias de Michael Scott.","pdfPage":65,"taboo":["Trabajo","Jefe","Loco"]},{"id":"D34","category":"descripcion","title":"Tom & Jerry","clue":"Clásica serie animada donde un gato gris intenta atrapar sin éxito a un astuto ratón marrón en una guerra doméstica interminable.","pdfPage":67,"taboo":["Persecución","Dibujos","Trampa"]},{"id":"D35","category":"descripcion","title":"Troya","clue":"Tras el rapto de la bella Helena por el príncipe Paris, el ejército griego asedia durante diez años una ciudad amurallada liderado por héroes mitológicos.","pdfPage":69,"taboo":["Caballo","Espada","Aquiles"]},{"id":"D36","category":"descripcion","title":"Daredevil","clue":"Matt Murdock ejerce de abogado en Hell's Kitchen de día y, pese a haber perdido la vista de niño, combate el crimen con sus sentidos hiperdesarrollados.","pdfPage":71,"taboo":["Ciego","Noche","Superhéroe"]},{"id":"D37","category":"descripcion","title":"Heidi","clue":"Una niña huérfana y alegre se va a vivir a una cabaña en las montañas suizas junto a un anciano huraño y su rebaño de cabras.","pdfPage":73,"taboo":["Abuelo","Pedro","Alpes"]},{"id":"D38","category":"descripcion","title":"Entrenador Carter","clue":"Un estricto técnico de instituto cierra el gimnasio y suspende los partidos de su equipo invicto hasta que todos los jugadores aprueben sus exámenes.","pdfPage":75,"taboo":["Baloncesto","Motivación","Reglas"]},{"id":"D39","category":"descripcion","title":"El curioso caso de Benjamin Button","clue":"Historia fantástica de un hombre que nace con el cuerpo y las arrugas de un octogenario y va rejuveneciendo a medida que pasan los años.","pdfPage":77,"taboo":["Bebé","Envejecer","Amor"]},{"id":"D40","category":"descripcion","title":"Resacón en Las Vegas","clue":"Tres amigos despiertan en una suite destrozada de Nevada tras una despedida de soltero sin recordar nada y sin rastro del novio desaparecido.","pdfPage":79,"taboo":["Drogas","Tigre","Boda"]},{"id":"D41","category":"descripcion","title":"Descifrando enigma","clue":"El matemático británico Alan Turing lidera un equipo secreto en Bletchley Park para romper las comunicaciones cifradas alemanas con su máquina.","pdfPage":81,"taboo":["Código","Nazis","Guerra"]},{"id":"D42","category":"descripcion","title":"El dictador","clue":"Aladeen, excéntrico tirano de la república ficticia de Wadiya, viaja a Nueva York y acaba perdiendo su barba y el poder por culpa de un doble.","pdfPage":83,"taboo":["Misil","Árabe","Presidente"]},{"id":"D43","category":"descripcion","title":"Men in Black","clue":"Dos agentes vestidos de traje oscuro y gafas de sol forman parte de una agencia secreta que vigila a los seres de otros planetas que viven en la Tierra.","pdfPage":85,"taboo":["Alienígenas","Policía","Will Smith"]},{"id":"D44","category":"descripcion","title":"Deadpool","clue":"Un mercenario bocazas con traje rojo y factor curativo se dedica a romper la cuarta pared mientras busca venganza contra quien lo desfiguró.","pdfPage":87,"taboo":["Inmortal","Superhéroe","Humor"]},{"id":"D45","category":"descripcion","title":"Superman","clue":"Un bebé enviado desde un planeta moribundo crece en Kansas con fuerza sobrehumana, capa roja y la identidad secreta de Clark Kent.","pdfPage":89,"taboo":["Kryptonita","Periodista","Volar"]},{"id":"D46","category":"descripcion","title":"Mamma Mia!","clue":"Una joven a punto de casarse en una isla mediterránea invita en secreto a los tres antiguos novios de su madre para descubrir quién es su padre.","pdfPage":91,"taboo":["Musical","ABBA","Grecia"]},{"id":"D47","category":"descripcion","title":"Salvar al soldado Ryan","clue":"Tras el desembarco aliado en Francia, el capitán Miller recibe la orden de cruzar las líneas enemigas para llevar a casa al último hijo vivo de una familia.","pdfPage":93,"taboo":["Guerra","Normandía","Rescate"]},{"id":"D48","category":"descripcion","title":"Crepúsculo","clue":"Bella Swan se muda al lluvioso pueblo de Forks y se enamora perdidamente de Edward Cullen, un misterioso compañero de instituto que brilla al sol.","pdfPage":95,"taboo":["Vampiro","Lobo","Inmortal"]},{"id":"D49","category":"descripcion","title":"Origen","clue":"Dom Cobb lidera un equipo de especialistas capaces de infiltrarse en el subconsciente humano para implantar una idea en la mente de un heredero.","pdfPage":97,"taboo":["Sueños","Alterar","Realidad"]},{"id":"D50","category":"descripcion","title":"In Time","clue":"En un futuro donde la gente deja de envejecer a los veinticinco años, los minutos en un reloj del brazo sustituyen a los billetes para pagar todo.","pdfPage":99,"taboo":["Tiempo","Dinero","Vida"]},{"id":"D51","category":"descripcion","title":"Mad Max","clue":"En un mundo arrasado por la escasez de agua y combustible, un solitario guerrero de la carretera ayuda a Imperator Furiosa a huir de un tirano.","pdfPage":101,"taboo":["Apocalipsis","Desierto","Gasolina"]},{"id":"D52","category":"descripcion","title":"You","clue":"Joe Goldberg es un encantador librero de Nueva York que usa las redes sociales para espiar y controlar de forma enfermiza a cada mujer de la que se enamora.","pdfPage":103,"taboo":["Bibliotecario","Asesino","Obsesión"]},{"id":"D53","category":"descripcion","title":"The Blacklist","clue":"Raymond Reddington, uno de los fugitivos más buscados del mundo, se entrega voluntariamente y ofrece atrapar a peligrosos delincuentes ocultos a cambio de hablar solo con Elizabeth Keen.","pdfPage":105,"taboo":["FBI","Mafioso","Crímenes"]},{"id":"D54","category":"descripcion","title":"El código Da Vinci","clue":"Un experto en simbología y una criptóloga francesa siguen pistas ocultas en obras renacentistas para resolver un misterio ligado al Santo Grial.","pdfPage":107,"taboo":["Louvre","Cuadros","Robo"]},{"id":"D55","category":"descripcion","title":"Love Actually","clue":"Película coral británica que entrelaza diez historias sentimentales en Londres durante las semanas previas al 25 de diciembre.","pdfPage":109,"taboo":["Amor","Humor","Navidad"]},{"id":"D56","category":"descripcion","title":"Sin límites","clue":"Un novelista bloqueado y arruinado prueba una misteriosa pastilla transparente llamada NZT que desbloquea el cien por cien de su capacidad mental.","pdfPage":111,"taboo":["Droga","Cerebro","Escritor"]},{"id":"D57","category":"descripcion","title":"Los ángeles de Charlie","clue":"Un trío de agentes secretas expertas en artes marciales y disfraces recibe misiones peligrosas por altavoz de un millonario al que nunca ven.","pdfPage":113,"taboo":["Policías","Tres","Chicas"]},{"id":"F01","category":"frase","title":"300","clue":"«Esto es Esparta»","pdfPage":115},{"id":"F02","category":"frase","title":"El club de los poetas muertos","clue":"«Oh capitán, mi capitán»","pdfPage":117},{"id":"F03","category":"frase","title":"El padrino","clue":"«Voy a hacerle una oferta que no podrá rechazar»","pdfPage":119},{"id":"F04","category":"frase","title":"El rey león","clue":"«Hakuna matata, vive y deja vivir»","pdfPage":121},{"id":"F05","category":"frase","title":"Equipo A","clue":"«Me gusta que los planes salgan bien»","pdfPage":123},{"id":"F06","category":"frase","title":"Forrest Gump","clue":"«La vida es como una caja de bombones»","pdfPage":125},{"id":"F07","category":"frase","title":"Gladiator","clue":"«Mi nombre es Máximo Décimo Meridio, comandante de los ejércitos del norte»","pdfPage":127},{"id":"F08","category":"frase","title":"Gran Torino","clue":"«¿Qué tramáis, morenos?»","pdfPage":129},{"id":"F09","category":"frase","title":"Guardianes de la galaxia","clue":"«Yo soy, Groot»","pdfPage":131},{"id":"F10","category":"frase","title":"Verano azul","clue":"«Del barco de chanquete no nos moverán»","pdfPage":133},{"id":"F11","category":"frase","title":"James Bond","clue":"«Martini agitado, no mezclado»","pdfPage":135},{"id":"F12","category":"frase","title":"Juego de tronos","clue":"«Un ___ siempre paga sus deudas»","pdfPage":137},{"id":"F13","category":"frase","title":"Karate Kid","clue":"«Dar cera, pulir cera»","pdfPage":139},{"id":"F14","category":"frase","title":"Kuzco el emperador","clue":"«¡Tira de la palanca, Kronk!»","pdfPage":141},{"id":"F15","category":"frase","title":"Los Simpson","clue":"«Multiplícate por 0»","pdfPage":143},{"id":"F16","category":"frase","title":"El mago de Oz","clue":"«Sigue el camino de baldosas amarillas»","pdfPage":145},{"id":"F17","category":"frase","title":"Mary Poppins","clue":"«Supercalifragilisticoexpialidoso»","pdfPage":147},{"id":"F18","category":"frase","title":"Mazinger Z","clue":"«¡Puños fuera!»","pdfPage":149},{"id":"F19","category":"frase","title":"Narcos","clue":"«Plata o plomo»","pdfPage":151},{"id":"F20","category":"frase","title":"Piratas del Caribe","clue":"«Hoy será el día en el que casi capturáis al Capitán ___»","pdfPage":153},{"id":"F21","category":"frase","title":"Pulp Fiction","clue":"«¿Sabes cómo llaman al cuarto de libra con queso en París?»","pdfPage":155},{"id":"F22","category":"frase","title":"Regreso al futuro","clue":"«Qué pasa McFly, ¿eres un gallina?»","pdfPage":157},{"id":"F23","category":"frase","title":"Sherlock Holmes","clue":"«Elemental, mi querido ____»","pdfPage":159},{"id":"F24","category":"frase","title":"Shrek","clue":"«Las cebollas tienen capas, los ogros tenemos capas»","pdfPage":161},{"id":"F25","category":"frase","title":"Solo en casa","clue":"«¿No sabéis que un niño siempre gana a dos idiotas?»","pdfPage":163},{"id":"F26","category":"frase","title":"Stranger Things","clue":"«Los amigos nunca mienten»","pdfPage":165},{"id":"F27","category":"frase","title":"Star Wars","clue":"«Que la fuerza te acompañe»","pdfPage":167},{"id":"F28","category":"frase","title":"Super salidos","clue":"«McLovin»","pdfPage":169},{"id":"F29","category":"frase","title":"Taxi Driver","clue":"«¿Me estás mirando a mí?»","pdfPage":171},{"id":"F30","category":"frase","title":"Terminator","clue":"«Sayonara ____»","pdfPage":173},{"id":"F31","category":"frase","title":"The Big Bang Theory","clue":"«Zas, en toda la boca»","pdfPage":175},{"id":"F32","category":"frase","title":"The Wire","clue":"«Cuanto más grande es la mentira, más se la tragan»","pdfPage":177},{"id":"F33","category":"frase","title":"Titanic","clue":"«Píntame como a una de tus chicas francesas»","pdfPage":179},{"id":"F34","category":"frase","title":"Toy Story","clue":"«Hay una serpiente en mi bota»","pdfPage":181},{"id":"F35","category":"frase","title":"Cosas de casa","clue":"«¿He sido yo?»","pdfPage":183},{"id":"F36","category":"frase","title":"Wall-e","clue":"«Evaaaa»","pdfPage":185},{"id":"F37","category":"frase","title":"Buscando a Nemo","clue":"«Sigue nadando, sigue nadando»","pdfPage":187},{"id":"F38","category":"frase","title":"Apocalypse Now","clue":"«Me encanta el olor a napalm por la mañana»","pdfPage":189},{"id":"F39","category":"frase","title":"Casablanca","clue":"«Siempre nos quedará París»","pdfPage":191},{"id":"F40","category":"frase","title":"El sexto sentido","clue":"«En ocasiones veo muertos»","pdfPage":193},{"id":"F41","category":"frase","title":"Scarface","clue":"«¡Di hola a mi pequeño amigo!»","pdfPage":195},{"id":"F42","category":"frase","title":"Spiderman","clue":"«Un gran poder conlleva una gran responsabilidad»","pdfPage":197},{"id":"F43","category":"frase","title":"El cabo del miedo","clue":"«Abogadooo, sal ratita, quiero verte la colita»","pdfPage":199},{"id":"F44","category":"frase","title":"Cómo conocí a vuestra madre","clue":"«¿Conoces a Ted?»","pdfPage":201},{"id":"F45","category":"frase","title":"Lo que el viento se llevó","clue":"«A dios pongo por testigo que nunca más volveré a pasar hambre»","pdfPage":203},{"id":"F46","category":"frase","title":"Los puentes de Madison","clue":"«Parece que todo lo que he hecho en mi vida me ha llevado a ti»","pdfPage":205},{"id":"F47","category":"frase","title":"El niño del pijama de rayas","clue":"«Se supone que no debemos ser amigos, tenemos que ser enemigos»","pdfPage":207},{"id":"F48","category":"frase","title":"En busca de la felicidad","clue":"«Nunca dejes que nadie te diga que no puedes hacer algo»","pdfPage":209},{"id":"F49","category":"frase","title":"Top Gun","clue":"«Tengo la necesidad... ¡la necesidad de velocidad!»","pdfPage":211},{"id":"F50","category":"frase","title":"Rambo","clue":"«No siento las piernas»","pdfPage":213},{"id":"F51","category":"frase","title":"House of Cards","clue":"«La democracia está tan sobrevalorada»","pdfPage":215},{"id":"F52","category":"frase","title":"La historia interminable","clue":"«Artax, por favor. No dejes que la tristeza del pantano te lleve»","pdfPage":217},{"id":"F53","category":"frase","title":"Kill Bill","clue":"«La venganza es un plato que se sirve mejor frío»","pdfPage":219},{"id":"F54","category":"frase","title":"El coche fantástico","clue":"«¡KITT, te necesito!»","pdfPage":221},{"id":"F55","category":"frase","title":"Blade Runner","clue":"«Todos esos momentos se perderán en el tiempo como lágrimas en la lluvia»","pdfPage":223},{"id":"F56","category":"frase","title":"Tiburón","clue":"«Vamos a necesitar un barco más grande»","pdfPage":225},{"id":"F57","category":"frase","title":"El show de Truman","clue":"«Buenos días... y por si no volvemos a vernos: buenos días, buenas tardes y buenas noches»","pdfPage":227},{"id":"F58","category":"frase","title":"Frankenstein","clue":"«¡Está vivo!»","pdfPage":229},{"id":"F59","category":"frase","title":"Hacia rutas salvajes","clue":"«La felicidad solo es real cuando es compartida»","pdfPage":231},{"id":"E01","category":"emotes","title":"Alicia en el país de las maravillas","clue":"🎩 🐰 🃏","pdfPage":233},{"id":"E02","category":"emotes","title":"Apolo 13","clue":"🚨 🚀 🌙","pdfPage":235},{"id":"E03","category":"emotes","title":"Barbie","clue":"💅 🎀 👱‍♀️","pdfPage":237},{"id":"E04","category":"emotes","title":"Breaking Bad","clue":"🚐 👨‍🔬 💊","pdfPage":239},{"id":"E05","category":"emotes","title":"Carrie","clue":"🩸 🐷 💃","pdfPage":241},{"id":"E06","category":"emotes","title":"Cars","clue":"🏁 ⚡ 🚗","pdfPage":243},{"id":"E07","category":"emotes","title":"Cazafantasmas","clue":"🚐 🚫 👻","pdfPage":245},{"id":"E08","category":"emotes","title":"Charlie y la fábrica de chocolate","clue":"👴 🍫 🏭","pdfPage":247},{"id":"E09","category":"emotes","title":"Desayuno con diamantes","clue":"💎 🥐 🧃","pdfPage":249},{"id":"E10","category":"emotes","title":"E.T.","clue":"🏠 👆 👽","pdfPage":251},{"id":"E11","category":"emotes","title":"El exorcista","clue":"✝️ 😈 👧","pdfPage":253},{"id":"E12","category":"emotes","title":"El increíble Hulk","clue":"💪 👨‍🔬 🧪","pdfPage":255},{"id":"E13","category":"emotes","title":"El indomable Will Hunting","clue":"🧮 🧠 🧹","pdfPage":257},{"id":"E14","category":"emotes","title":"El resplandor","clue":"🩸 🛗 🚲","pdfPage":259},{"id":"E15","category":"emotes","title":"El señor de los anillos","clue":"👁️ 🌋 💍","pdfPage":261},{"id":"E16","category":"emotes","title":"Frozen","clue":"⛄ 👑 👸","pdfPage":263},{"id":"E17","category":"emotes","title":"Green Book","clue":"🚫 🎹 🤵🏾","pdfPage":265},{"id":"E18","category":"emotes","title":"Gremlins","clue":"💡 💧 🚫","pdfPage":267},{"id":"E19","category":"emotes","title":"Ice Age","clue":"🧊 🌍 🐿️","pdfPage":269},{"id":"E20","category":"emotes","title":"Jumanji","clue":"🦏 🎲 ♟️","pdfPage":271},{"id":"E21","category":"emotes","title":"Kung Fu Panda","clue":"🐉 🥋 🐼","pdfPage":273},{"id":"E22","category":"emotes","title":"La casa de papel","clue":"👨‍🏫 🔫 🏦","pdfPage":275},{"id":"E23","category":"emotes","title":"Los Increíbles","clue":"🪑 📌 🦸","pdfPage":277},{"id":"E24","category":"emotes","title":"Los Soprano","clue":"🦆 🏊 🕵️","pdfPage":279},{"id":"E25","category":"emotes","title":"Matrix","clue":"🔵 💊 🔴","pdfPage":281},{"id":"E26","category":"emotes","title":"Moneyball","clue":"💵 📈 ⚾","pdfPage":283},{"id":"E27","category":"emotes","title":"Las crónicas de Narnia","clue":"🦁 🚪 👦","pdfPage":285},{"id":"E28","category":"emotes","title":"Náufrago","clue":"🏝️ 🏐 🧔","pdfPage":287},{"id":"E29","category":"emotes","title":"Noche en el museo","clue":"🏛️ 🦖 🌙","pdfPage":289},{"id":"E30","category":"emotes","title":"Oliver y Benji","clue":"♾️ 🏃 ⚽","pdfPage":291},{"id":"E31","category":"emotes","title":"Pearl Harbor","clue":"🇺🇸 💣 🇯🇵","pdfPage":293},{"id":"E32","category":"emotes","title":"El planeta de los simios","clue":"🗽 🌍 🦧","pdfPage":295},{"id":"E33","category":"emotes","title":"Popeye","clue":"⚓ 💪 🥬","pdfPage":297},{"id":"E34","category":"emotes","title":"Proyecto X","clue":"🎉 🏠 🔥","pdfPage":299},{"id":"E35","category":"emotes","title":"Psicosis","clue":"🔪 🚿 👩","pdfPage":301},{"id":"E36","category":"emotes","title":"Scooby-Doo","clue":"👻 🐕 🚐","pdfPage":303},{"id":"E37","category":"emotes","title":"Scream","clue":"🔪 💀 ☎️","pdfPage":305},{"id":"E38","category":"emotes","title":"Spiderman","clue":"📰 🕷️ 🧪","pdfPage":307},{"id":"E39","category":"emotes","title":"Sully","clue":"🏙️ 🌊 ✈️","pdfPage":309},{"id":"E40","category":"emotes","title":"¿Teléfono rojo? Volamos hacia Moscú","clue":"🇷🇺 ✈️ ☎️","pdfPage":311},{"id":"E41","category":"emotes","title":"UP","clue":"🎈 🏠 ☁️","pdfPage":313},{"id":"E42","category":"emotes","title":"Zack y Cody: todos a bordo","clue":"🎒 🚢 👬","pdfPage":315},{"id":"E43","category":"emotes","title":"Tú a Londres y yo a California","clue":"🇬🇧 ⇅ 🇺🇸","pdfPage":317},{"id":"E44","category":"emotes","title":"Chucky","clue":"🔪 😈 🎎","pdfPage":319},{"id":"E45","category":"emotes","title":"Los Goonies","clue":"💰 🏴‍☠️ 🗺️","pdfPage":321},{"id":"E46","category":"emotes","title":"Space Jam","clue":"🐰 🏀 👨🏾","pdfPage":323},{"id":"E47","category":"emotes","title":"From","clue":"👨 🌙 🌲","pdfPage":325},{"id":"E48","category":"emotes","title":"Batman","clue":"🌃 🌙 🦇","pdfPage":327},{"id":"E49","category":"emotes","title":"King Kong","clue":"✈️ 🏙️ 🦍","pdfPage":329},{"id":"E50","category":"emotes","title":"El libro de la selva","clue":"🐻 👦🏽 🌳","pdfPage":331},{"id":"E51","category":"emotes","title":"Saw","clue":"🔪 🤡 🚲","pdfPage":333},{"id":"E52","category":"emotes","title":"Ted","clue":"🍺 🪩 🧸","pdfPage":335},{"id":"E53","category":"emotes","title":"Ghost Rider","clue":"⛓️ 🏍️ 💀","pdfPage":337},{"id":"E54","category":"emotes","title":"Oppenheimer","clue":"💣 🎩 👨‍🔬","pdfPage":339},{"id":"E55","category":"emotes","title":"John Wick","clue":"💀 ✏️ 🤵","pdfPage":341},{"id":"E56","category":"emotes","title":"Peter Pan","clue":"⛵ 👦 🧚","pdfPage":343},{"id":"E57","category":"emotes","title":"Star Trek","clue":"🛸 ✨ 🖖","pdfPage":345},{"id":"E58","category":"emotes","title":"The Walking Dead","clue":"🏹 🏏 🧟","pdfPage":347}];
     const ALL_TITLES = Array.from(new Set(CARDS.map(c => c.title)));
 
@@ -1586,6 +1596,22 @@
       }, 100);
     }
 
+    function emoteImage(card) {
+      const img = new Image(588, 180);
+      img.className = "clue-emotes-img";
+      img.alt = card.clue;
+      img.src = "assets/emotes/" + card.id + ".webp";
+      return img;
+    }
+
+    // Descarga por adelantado los próximos dibujos para no perder tiempo de partida
+    const preloaded = new Map();
+    function preloadEmotes() {
+      deck.slice(deckIndex, deckIndex + 6).forEach(c => {
+        if (c.category === "emotes" && !preloaded.has(c.id)) preloaded.set(c.id, emoteImage(c));
+      });
+    }
+
     function nextCard() {
       locked = false;
       if (deckIndex >= deck.length) {
@@ -1595,6 +1621,7 @@
         deckIndex = 0;
       }
       currentCard = deck[deckIndex++];
+      preloadEmotes();
 
       const cardEl = $("physCard");
       cardEl.classList.remove("ok", "bad");
@@ -1604,6 +1631,7 @@
       const style = DECK_STYLES[currentCard.category];
       $("cardWavePath").setAttribute("fill", style.wave);
       $("cardDeckTag").textContent = style.label;
+      $("cardDeckTag").style.color = currentCard.category === "emotes" ? "var(--ink)" : "";
 
       const titleSlot = $("cardTitleSlot");
       const content = $("clueContent");
@@ -1617,7 +1645,11 @@
 
       if (currentCard.category === "emotes") {
         titleSlot.classList.add("hidden");
-        content.innerHTML = '<div class="clue-emotes">' + escapeHtml(currentCard.clue) + '</div>';
+        content.innerHTML = "";
+        const img = emoteImage(currentCard);
+        // Si el dibujo no carga, se muestran los emojis del teléfono
+        img.onerror = () => { img.outerHTML = '<div class="clue-emotes">' + escapeHtml(img.alt) + '</div>'; };
+        content.appendChild(img);
       } else if (currentCard.category === "descripcion") {
         titleSlot.classList.remove("hidden");
         titleSlot.className = "card-title-slot masked";
@@ -1709,7 +1741,7 @@
 
       $("hudScore").textContent = String(score);
       $("hudStreak").textContent = streak >= 3 ? streak + " 🔥" : String(streak);
-      historyLog.push({ status, title: currentCard.title, clue: currentCard.clue, category: currentCard.category });
+      historyLog.push({ status, id: currentCard.id, title: currentCard.title, clue: currentCard.clue, category: currentCard.category });
 
       nextCardTimeout = setTimeout(() => {
         if (timeLeft > 0 && !screenGame.classList.contains("hidden")) {
@@ -1817,7 +1849,17 @@
           const icon = item.status === "ok" ? "✅" : (item.status === "skip" ? "⏭️" : "❌");
           const div = document.createElement("div");
           div.className = "history-item";
-          div.innerHTML = '<span>' + icon + ' <strong>' + escapeHtml(item.title) + '</strong></span><span class="clue-mini">' + escapeHtml(item.clue) + '</span>';
+          div.innerHTML = '<span>' + icon + ' <strong>' + escapeHtml(item.title) + '</strong></span>';
+          if (item.category === "emotes") {
+            const mini = emoteImage(item);
+            mini.className = "";
+            div.appendChild(mini);
+          } else {
+            const clue = document.createElement("span");
+            clue.className = "clue-mini";
+            clue.textContent = item.clue;
+            div.appendChild(clue);
+          }
           histEl.appendChild(div);
         });
       }
