@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f0b15" />
+  <title>Taquillazosss · Contrarreloj 1 Minuto | Multigames Studio</title>
+  <meta name="description" content="¿Cuántas películas y series aciertas en 60 segundos? Juega gratis a la demo online de Taquillazosss y reta a tus amigos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multigames Studio" />
+  <meta property="og:title" content="Taquillazosss · ¿Cuántas películas aciertas en 1 minuto?" />
+  <meta property="og:description" content="Emotes, descripciones y frases míticas. Juega gratis y reta a tus amigos con las mismas cartas." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e11d48'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e11d48'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='122' font-size='96' text-anchor='middle'%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f0b15;
+      --bg-card: #1a1324;
+      --bg-elev: #241b33;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #faf7ff;
+      --muted: #b8adc9;
+      --red: #e11d48;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      /* Colores exactos de las cartas físicas del PDF */
+      --paper: #faf7eb;
+      --ink: #1d1d1c;
+      --desc-wave: #82b586;
+      --desc-dark: #5a7e5d;
+      --frase-wave: #8fc9e5;
+      --frase-dark: #547d96;
+      --emote-wave: #f6c38e;
+      --emote-dark: #d29056;
+      --radius: 18px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(225, 29, 72, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(143, 201, 229, 0.12), transparent 45%),
+        var(--bg);
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+
+    body.playing {
+      height: 100dvh;
+      overflow: hidden;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    }
+
+    button, input, a {
+      touch-action: manipulation;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body.playing .app {
+      height: 100%;
+      gap: 0;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+      flex-shrink: 0;
+    }
+
+    body.playing .brand-bar,
+    body.playing .brand-footer {
+      display: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--red), var(--gold));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: 0.02em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+    .icon-btn:hover { background: var(--bg-elev); }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .hidden { display: none !important; }
+
+    /* BANNER DE RETO ACTIVO */
+    .challenge-banner {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(245, 158, 11, 0.2));
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .challenge-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .challenge-badge {
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .challenge-cancel {
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .challenge-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .challenge-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      margin: 0 0 5px;
+      font-size: 1.34rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.4;
+    }
+
+    .deck-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .mini-card {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      padding-bottom: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .mini-card svg { display: block; width: 100%; height: 15px; }
+    .mini-card .mini-lbl {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .mini-card .mini-sample {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 2px;
+      padding: 0 4px;
+      line-height: 1.2;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 16px; /* evita zoom automático en iOS */
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .text-input:focus { border-color: var(--gold); }
+
+    .group { margin-bottom: 13px; }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+    }
+    .chip small {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .chip:active { transform: scale(0.98); }
+    .chip.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .chip:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), #f97316);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.36);
+      transition: transform 0.08s, filter 0.15s;
+    }
+    .primary-btn:hover { filter: brightness(1.06); }
+    .primary-btn:active { transform: scale(0.985); }
+
+    .primary-btn:disabled { filter: grayscale(0.7); opacity: 0.65; cursor: not-allowed; }
+
+    .limit-note {
+      margin-top: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--muted);
+    }
+    .limit-note a { color: var(--gold); }
+
+    .secondary-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-btn:hover { background: #2e2340; }
+
+    .code-join-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .code-join-row .text-input {
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+    .code-join-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       PANTALLA DE PARTIDA: 100% MOBILE-FIRST SIN SCROLL (100dvh, UNA MANO)
+       ===================================================================== */
+    #screenGame {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .play-top {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hud-compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .hud-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hud-box .lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .hud-box .val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .hud-sound {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 0 11px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), #f97316);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .timer-fill.low {
+      background: linear-gradient(90deg, var(--danger), #fb7185);
+    }
+
+    .play-challenge-strip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: center;
+      background: var(--gold-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    /* ZONA CENTRAL: CARTA FÍSICA SIEMPRE CENTRADA Y LEGIBLE */
+    .play-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .phys-card {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 0 3px transparent;
+      position: relative;
+      transition: box-shadow 0.16s;
+      display: flex;
+      flex-direction: column;
+    }
+    .phys-card.ok {
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.25), 0 0 0 3px var(--green);
+    }
+    .phys-card.bad {
+      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.25), 0 0 0 3px var(--danger);
+    }
+
+    .card-wave-wrap {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .card-wave-svg {
+      width: 100%;
+      height: 34px;
+      display: block;
+    }
+    .card-deck-tag {
+      position: absolute;
+      top: 7px;
+      left: 13px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #faf7eb;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      line-height: 1;
+    }
+
+    .phys-card-body {
+      padding: 10px 16px 16px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+    }
+
+    .card-title-slot {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .card-title-slot.masked {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.62;
+    }
+
+    .clue-emotes {
+      font-size: clamp(2.4rem, 9vw, 3.2rem);
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      padding: 4px 0;
+    }
+
+    .clue-desc {
+      font-size: clamp(0.9rem, 3.6vw, 1.02rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .clue-quote {
+      font-size: clamp(1rem, 4.2vw, 1.2rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .taboo-reveal {
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(90, 126, 93, 0.35);
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--desc-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      align-items: center;
+    }
+    .taboo-pill {
+      text-decoration: line-through;
+      background: rgba(130, 181, 134, 0.22);
+      padding: 1px 7px;
+      border-radius: 999px;
+      color: var(--desc-dark);
+    }
+
+    .emote-back-reveal {
+      width: 100%;
+      background: var(--emote-wave);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 7px 12px;
+      text-align: center;
+      border-top: 2px solid var(--emote-dark);
+    }
+
+    .feedback-banner {
+      min-height: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .feedback-banner.ok { color: var(--green); }
+    .feedback-banner.bad { color: #fca5a5; }
+
+    /* ZONA INFERIOR AL ALCANCE DEL PULGAR */
+    .play-controls {
+      flex-shrink: 0;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .opt-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 13px;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      line-height: 1.2;
+      transition: background 0.1s, border-color 0.1s, transform 0.06s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: #2d2140; }
+    .opt-btn:active:not(:disabled) { transform: scale(0.985); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #dcfce7; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #fee2e2; }
+    .opt-btn:disabled { cursor: default; }
+
+    .type-row {
+      display: flex;
+      gap: 7px;
+    }
+    .type-row .text-input { flex: 1; min-height: 48px; }
+    .type-submit {
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      background: var(--gold);
+      color: #1a1004;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .game-footer .secondary-btn {
+      padding: 9px 13px;
+      font-size: 0.84rem;
+      min-height: 40px;
+    }
+
+    /* RESULTADOS, RETO Y RANKING */
+    .duel-verdict {
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .duel-verdict.win {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      color: #dcfce7;
+    }
+    .duel-verdict.tie {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: #fef3c7;
+    }
+    .duel-verdict.lose {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+      color: #fee2e2;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 6px 8px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .score-big {
+      font-size: 3.3rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #fde68a, var(--gold), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 5px 0;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 12px 0 4px;
+    }
+
+    /* CAJA PROTAGONISTA DE RETAR A UN AMIGO */
+    .challenge-share-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(225, 29, 72, 0.14));
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: center;
+    }
+    .challenge-share-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .challenge-share-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #25d366;
+      color: #062814;
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .copy-feedback {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 700;
+      min-height: 16px;
+    }
+    .seed-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 5px 8px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .section-title {
+      margin: 0 0 9px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .rank-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 5px 7px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rank-table td {
+      padding: 8px 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .rank-table tr.me td {
+      background: var(--gold-soft);
+      font-weight: 800;
+    }
+    .rank-num { width: 30px; font-weight: 900; color: var(--gold); }
+
+    .global-pos-banner {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .history-list {
+      max-height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      font-size: 0.82rem;
+    }
+    .history-item .clue-mini {
+      color: var(--muted);
+      font-size: 0.74rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 50%;
+    }
+
+    /* Tarjeta promocional del juego físico Multigames Studio */
+    .store-promo {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+      margin-bottom: 14px;
+    }
+    .store-promo svg { display: block; width: 100%; height: 20px; }
+    .store-promo-body {
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .store-promo-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emote-dark);
+    }
+    .store-promo-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .store-promo-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.4;
+      color: #46433e;
+    }
+    .store-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--red), #f97316);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .brand-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 2px 0 8px;
+    }
+    .brand-footer a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 1px;
+    }
+    .brand-footer a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .sync-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (max-height: 670px) {
+      #screenGame { padding: 9px; gap: 6px; }
+      .card-wave-svg { height: 26px; }
+      .phys-card-body { min-height: 92px; padding: 7px 12px 11px; gap: 4px; }
+      .opt-btn { min-height: 43px; padding: 8px 12px; font-size: 0.9rem; }
+      .options-grid { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="brand-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🍿</div>
+        <div>
+          <h1>Taquillazosss</h1>
+          <span>Multigames Studio · 1 Minuto</span>
+        </div>
+      </div>
+      <button id="soundToggle" class="icon-btn" type="button" title="Activar o silenciar sonido">🔊</button>
+    </header>
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="screenStart" class="panel">
+      <!-- Banner si vienes de un enlace o código de reto -->
+      <div id="challengeBanner" class="challenge-banner hidden">
+        <div class="challenge-banner-top">
+          <span class="challenge-badge">⚔️ Reto activo · Mismo mazo exacto</span>
+          <button id="cancelChallengeBtn" class="challenge-cancel" type="button">Quitar reto</button>
+        </div>
+        <div id="challengeBannerText" class="challenge-text"></div>
+        <div id="challengeBannerMeta" class="challenge-meta"></div>
+      </div>
+
+      <h2 class="hero-title">¿Cuántas películas y series aciertas en 60 segundos?</h2>
+      <p class="hero-sub">Las <strong>174 cartas físicas oficiales</strong> de Taquillazosss: Emotes, Descripciones (sin tabúes) y Frases míticas.</p>
+
+      <div class="deck-preview" aria-hidden="true">
+        <div class="mini-card">
+          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#f6c38e"/></svg>
+          <div class="mini-lbl" style="color:#d29056;">Emotes</div>
+          <div class="mini-sample">🎩 🐰 🃏</div>
+        </div>
+        <div class="mini-card">
+          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#82b586"/></svg>
+          <div class="mini-lbl" style="color:#5a7e5d;">Descripción</div>
+          <div class="mini-sample">Sin tabúes</div>
+        </div>
+        <div class="mini-card">
+          <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0,0 L200,0 L200,15 C155,24 125,8 78,16 C42,22 18,12 0,16 Z" fill="#8fc9e5"/></svg>
+          <div class="mini-lbl" style="color:#547d96;">Frase</div>
+          <div class="mini-sample">«Cita mítica»</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="field-label" for="nicknameInput">Tu Nickname</label>
+        <input id="nicknameInput" class="text-input" type="text" maxlength="20" placeholder="Ej. Cinefilo99" autocomplete="nickname" />
+      </div>
+
+      <div class="group">
+        <span class="field-label">Categoría</span>
+        <div class="chip-grid" id="categoryGroup">
+          <button type="button" class="chip active" data-cat="all">
+            <span>🎬 Mezclado</span>
+            <small>Las 174 cartas</small>
+          </button>
+          <button type="button" class="chip" data-cat="emotes">
+            <span>🎭 Emotes</span>
+            <small>58 cartas naranjas</small>
+          </button>
+          <button type="button" class="chip" data-cat="descripcion">
+            <span>📝 Descripción</span>
+            <small>57 cartas verdes</small>
+          </button>
+          <button type="button" class="chip" data-cat="frase">
+            <span>💬 Frase</span>
+            <small>59 cartas azules</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="field-label">Modo de respuesta</span>
+        <div class="chip-grid" id="modeGroup">
+          <button type="button" class="chip active" data-mode="quiz">
+            <span>⚡ Tipo test (4 opciones)</span>
+            <small>Ideal con una mano</small>
+          </button>
+          <button type="button" class="chip" data-mode="type">
+            <span>⌨️ Escribir título</span>
+            <small>Modo experto</small>
+          </button>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🎬 ¡Empezar 60 segundos!</button>
+      <div id="startLimitNote" class="limit-note"></div>
+
+      <!-- Pegar código de reto manualmente -->
+      <div class="code-join-row">
+        <input id="challengeCodeInput" class="text-input" type="text" placeholder="¿Tienes un código de reto? Pégalo aquí" autocomplete="off" />
+        <button id="applyChallengeBtn" class="code-join-btn" type="button">⚔️ Cargar</button>
+      </div>
+
+      <div id="startRankingWrap" style="margin-top: 16px;">
+        <h3 class="section-title">
+          <span>🏆 Top 5 Ranking</span>
+          <span id="rankingSourceBadge" style="font-size:0.68rem;color:var(--muted);font-weight:700;">Ranking local (dispositivo)</span>
+        </h3>
+        <table class="rank-table" id="startRankTable">
+          <thead>
+            <tr><th>#</th><th>Jugador</th><th>Aciertos</th><th>Precisión</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE PARTIDA (100% SIN SCROLL EN MÓVIL VERTICAL) -->
+    <section id="screenGame" class="panel hidden">
+      <div class="play-top">
+        <div class="hud-compact">
+          <div class="hud-box">
+            <div class="lbl">Tiempo</div>
+            <div class="val" id="hudTime">60s</div>
+          </div>
+          <div class="hud-box">
+            <div class="lbl">Aciertos</div>
+            <div class="val" id="hudScore" style="color:var(--green);">0</div>
+          </div>
+          <div class="hud-box">
+            <div class="lbl">Racha</div>
+            <div class="val" id="hudStreak" style="color:var(--gold);">0</div>
+          </div>
+          <button id="hudSoundBtn" class="hud-sound" type="button" aria-label="Sonido">🔊</button>
+        </div>
+
+        <div class="timer-track">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+
+        <div id="playChallengeStrip" class="play-challenge-strip hidden"></div>
+      </div>
+
+      <div class="play-stage">
+        <div class="phys-card" id="physCard">
+          <div class="card-wave-wrap">
+            <svg class="card-wave-svg" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true">
+              <path id="cardWavePath" d="M0,0 L400,0 L400,32 C335,52 265,24 195,38 C120,52 55,28 0,38 Z" fill="#82b586" />
+            </svg>
+            <span id="cardDeckTag" class="card-deck-tag">DESCRIPCIÓN</span>
+          </div>
+          <div class="phys-card-body">
+            <div id="cardTitleSlot" class="card-title-slot masked"></div>
+            <div id="clueContent"></div>
+            <div id="tabooReveal" class="taboo-reveal hidden"></div>
+          </div>
+          <div id="emoteBackReveal" class="emote-back-reveal hidden"></div>
+        </div>
+
+        <div id="feedbackBanner" class="feedback-banner"></div>
+      </div>
+
+      <div class="play-controls">
+        <div id="quizWrap" class="options-grid"></div>
+
+        <div id="typeWrap" class="type-row hidden">
+          <input id="answerInput" class="text-input" type="text" placeholder="Escribe la película o serie..." autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button id="submitAnswerBtn" class="type-submit" type="button">OK</button>
+        </div>
+
+        <div class="game-footer">
+          <button id="quitBtn" class="secondary-btn" type="button">✕ Salir</button>
+          <button id="skipBtn" class="secondary-btn" type="button">⏭️ Saltar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <section id="screenResult" class="panel hidden">
+      <div id="duelVerdict" class="duel-verdict hidden"></div>
+
+      <div class="score-hero">
+        <div style="font-size:0.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">¡Tiempo agotado, <span id="resNick"></span>!</div>
+        <div class="score-big" id="resScore">0</div>
+        <div style="font-size:0.88rem;color:var(--muted);font-weight:600;">películas y series acertadas en 1 minuto</div>
+
+        <div class="stats-row">
+          <div class="hud-box">
+            <div class="lbl">Precisión</div>
+            <div class="val" id="resAccuracy">0%</div>
+          </div>
+          <div class="hud-box">
+            <div class="lbl">Racha máx.</div>
+            <div class="val" id="resStreak" style="color:var(--gold);">0</div>
+          </div>
+          <div class="hud-box">
+            <div class="lbl">Cartas</div>
+            <div class="val" id="resTotal">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RETAR A UN AMIGO CON EXACTAMENTE LAS MISMAS CARTAS -->
+      <div class="challenge-share-box">
+        <h3 class="challenge-share-title">⚔️ Retar a un amigo con tus mismas cartas</h3>
+        <p class="challenge-share-sub">Quien abra tu enlace jugará exactamente el mismo orden de cartas y opciones para ver si te supera.</p>
+        <button id="challengeShareBtn" class="primary-btn" type="button" style="padding:12px 14px;font-size:0.94rem;">🔥 Retar a un amigo</button>
+        <div class="share-actions">
+          <a id="whatsappShareBtn" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <button id="copyChallengeBtn" class="secondary-btn" type="button" style="padding:10px 10px;font-size:0.84rem;">📋 Copiar enlace</button>
+        </div>
+        <div class="seed-pill" id="seedCodePill"></div>
+        <div id="copyFeedback" class="copy-feedback"></div>
+      </div>
+
+      <h3 class="section-title">
+        <span>🏆 Top 10 Ranking</span>
+        <span id="resSyncStatus" style="font-size:0.68rem;color:var(--muted);font-weight:700;"></span>
+      </h3>
+      <table class="rank-table" id="resultRankTable">
+        <thead>
+          <tr><th>#</th><th>Jugador</th><th>Aciertos</th><th>Precisión</th><th>Modo</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="globalPosBanner" class="global-pos-banner hidden"></div>
+
+      <h3 class="section-title"><span>🎞️ Resumen de tu partida</span></h3>
+      <div id="historyList" class="history-list"></div>
+
+      <div class="store-promo">
+        <svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L400,0 L400,15 C325,26 260,8 190,18 C115,28 50,10 0,18 Z" fill="#f6c38e" />
+        </svg>
+        <div class="store-promo-body">
+          <div class="store-promo-tag">🎲 Edición física de mesa · Multigames Studio</div>
+          <h4 class="store-promo-title">¿Te has quedado con ganas de jugarlo en mesa con amigos?</h4>
+          <p class="store-promo-desc">Llévate el juego físico oficial de <strong>Taquillazosss</strong> con sus 174 cartas de Emotes, Descripciones y Frases.</p>
+          <a class="store-cta" href="https://multigamesstudio.com/products/aaa" target="_blank" rel="noopener noreferrer">🍿 Ver Taquillazosss en Multigames Studio →</a>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="playAgainBtn" class="primary-btn" type="button" style="font-size:0.9rem;padding:12px;">🔄 Nueva partida</button>
+        <button id="backHomeBtn" class="secondary-btn" type="button">⚙️ Inicio</button>
+      </div>
+      <div id="resultLimitNote" class="limit-note"></div>
+      <div class="sync-note" id="syncNote"></div>
+    </section>
+
+    <footer class="brand-footer">
+      Un juego de <a href="https://multigamesstudio.com/" target="_blank" rel="noopener noreferrer">Multigames Studio</a>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 🌍 CONFIGURACIÓN RANKING MUNDIAL (GOOGLE SHEETS A 0 €):
+    // Pega aquí tu URL de Google Apps Script (ver google-sheets-setup.txt).
+    // - Si está vacía (""): funciona en modo "Ranking local (dispositivo)".
+    // - En cuanto pegues la URL: activa automáticamente "Ranking Mundial en vivo".
+    // =========================================================================
+    const SHEETS_WEBHOOK_URL = "";
+
+    const DURATION_SECONDS = 60;
+    // Partidas por día en cada dispositivo (se guarda en el navegador del jugador).
+    const MAX_GAMES_PER_DAY = 2;
+    const STORAGE_KEY_DAILY = "taquillazosss_daily_v1";
+    const STORE_URL = "https://multigamesstudio.com/products/aaa";
+    const STORAGE_KEY_RANK = "taquillazosss_ranking_v1";
+    const STORAGE_KEY_NICK = "taquillazosss_last_nick_v1";
+
+    const DECK_STYLES = {
+      descripcion: { wave: "#82b586", dark: "#5a7e5d", label: "DESCRIPCIÓN" },
+      frase:       { wave: "#8fc9e5", dark: "#547d96", label: "FRASE" },
+      emotes:      { wave: "#f6c38e", dark: "#d29056", label: "EMOTES" }
+    };
+
+    const CAT_NAMES = {
+      all: "Mezclado",
+      emotes: "Emotes",
+      descripcion: "Descripción",
+      frase: "Frase"
+    };
+
+    // 174 cartas oficiales extraídas del PDF CARTAS - TAQUILLAZOS (57 descripciones verificadas sin palabras prohibidas)
+    const CARDS = [{"id":"D01","category":"descripcion","title":"21 Blackjack","clue":"Un grupo de estudiantes brillantes del MIT liderados por un profesor de matemáticas viaja a Las Vegas para ganar fortunas contando jugadas en la mesa del veintiuno.","pdfPage":1,"taboo":["Cartas","Trampa","Casino"]},{"id":"D02","category":"descripcion","title":"Aladín","clue":"Un joven ladrón callejero de Agrabah encuentra una lámpara mágica con un ser azul que concede tres deseos y le ayuda a conquistar a la hija del sultán.","pdfPage":3,"taboo":["Genio","Alfombra","Princesa"]},{"id":"D03","category":"descripcion","title":"American History X","clue":"Un exmiembro de una banda supremacista blanca sale de prisión arrepentido e intenta evitar que su hermano menor siga sus mismos pasos violentos.","pdfPage":5,"taboo":["Bordillo","Odio","Neonazi"]},{"id":"D04","category":"descripcion","title":"Atrápame si puedes","clue":"Un jovencísimo falsificador de cheques se hace pasar por médico, abogado y comandante aéreo mientras un agente del FBI lo persigue por todo el mundo.","pdfPage":7,"taboo":["Piloto","Estafa","Mentira"]},{"id":"D05","category":"descripcion","title":"Castle","clue":"Un famoso autor de novelas de misterio colabora con una detective de Nueva York para resolver crímenes inspirados en sus libros.","pdfPage":9,"taboo":["Escritor","Policía","Asesinato"]},{"id":"D06","category":"descripcion","title":"La purga","clue":"En un Estados Unidos distópico, durante doce horas al año se suspenden las leyes y cualquier ciudadano puede cometer todo tipo de delitos sin castigo.","pdfPage":11,"taboo":["Asesinato","Legal","Noche"]},{"id":"D07","category":"descripcion","title":"El fundador","clue":"Un ambicioso vendedor de batidoras descubre un revolucionario restaurante de hamburguesas en California y acaba arrebatando el imperio a sus dos hermanos creadores.","pdfPage":13,"taboo":["McDonald’s","Comida rápida","Americana"]},{"id":"D08","category":"descripcion","title":"Joker","clue":"Un cómico solitario y marginado de Gotham cae en la locura y se convierte en el símbolo del caos con su inconfundible maquillaje y carcajada.","pdfPage":15,"taboo":["Batman","Villano","Payaso"]},{"id":"D09","category":"descripcion","title":"El príncipe de Bel Air","clue":"Un chico callejero de Filadelfia se muda a la lujosa mansión de unos familiares ricos en California, chocando con su elegante estilo de vida.","pdfPage":17,"taboo":["Tíos","Will Smith","Los Ángeles"]},{"id":"D10","category":"descripcion","title":"La sociedad de la nieve","clue":"En 1972, un equipo uruguayo de rugby se estrella en plena cordillera nevada y los supervivientes deben resistir al frío extremo para volver a casa.","pdfPage":19,"taboo":["Los Andes","Avión","Accidente"]},{"id":"D11","category":"descripcion","title":"Friends","clue":"Seis jóvenes veinteañeros de Manhattan comparten piso, romances y disparatadas situaciones cotidianas en el sofá del Central Perk.","pdfPage":21,"taboo":["Amigos","Comedia","Café"]},{"id":"D12","category":"descripcion","title":"Grease","clue":"Tras un romance de verano, Danny y Sandy se reencuentran en el instituto Rydell entre chaquetas de cuero, bailes de los años cincuenta y canciones pegadizas.","pdfPage":23,"taboo":["Coche","Musical","Animadoras"]},{"id":"D13","category":"descripcion","title":"Harry Potter","clue":"Un niño huérfano descubre al cumplir once años que debe asistir al colegio Hogwarts para aprender hechizos y enfrentarse al temido Voldemort.","pdfPage":25,"taboo":["Cicatriz","Varita","Magia"]},{"id":"D14","category":"descripcion","title":"Interstellar","clue":"Un antiguo astronauta abandona a su hija en una Tierra agonizante para cruzar un agujero de gusano en busca de un nuevo planeta habitable.","pdfPage":27,"taboo":["Espacio","Tiempo","Sacrificio"]},{"id":"D15","category":"descripcion","title":"Intocable","clue":"Un aristócrata tetrapléjico contrata como cuidador a un joven de los suburbios de París y entre ambos surge un vínculo inolvidable lleno de humor.","pdfPage":29,"taboo":["Silla de ruedas","Rico","Amistad"]},{"id":"D16","category":"descripcion","title":"IT","clue":"Un grupo de chavales de Derry, el Club de los Perdedores, se enfrenta cada veintisiete años a una criatura ancestral que adopta la forma de Pennywise.","pdfPage":31,"taboo":["Globo","Niños","Payaso"]},{"id":"D17","category":"descripcion","title":"Indiana Jones","clue":"Un intrépido profesor universitario con sombrero y látigo recorre ruinas antiguas buscando reliquias sagradas antes de que caigan en manos enemigas.","pdfPage":33,"taboo":["Arqueólogo","Templo","Serpientes"]},{"id":"D18","category":"descripcion","title":"La gran apuesta","clue":"Varios inversores excéntricos predicen el colapso hipotecario de 2008 en Estados Unidos y deciden operar contra los grandes bancos de Wall Street.","pdfPage":35,"taboo":["Dinero","Bolsa","Casas"]},{"id":"D19","category":"descripcion","title":"Pretty Woman","clue":"Un millonario de negocios contrata a una joven de Hollywood Boulevard para que lo acompañe durante una semana de eventos y cenas en Beverly Hills.","pdfPage":37,"taboo":["Lujo","Romance","Moda"]},{"id":"D20","category":"descripcion","title":"La lista de Schindler","clue":"Un empresario alemán aprovecha su fábrica en Cracovia durante la Segunda Guerra Mundial para salvar la vida de más de mil judíos polacos.","pdfPage":39,"taboo":["Rojo","Nazis","Dictador"]},{"id":"D21","category":"descripcion","title":"Los juegos del hambre","clue":"En el futuro distópico de Panem, Katniss Everdeen se ofrece voluntaria para competir en un torneo televisado a muerte contra otros veintitrés jóvenes.","pdfPage":41,"taboo":["Sinsajo","Arco","Distritos"]},{"id":"D22","category":"descripcion","title":"Lost","clue":"Los supervivientes del vuelo Oceanic 815 quedan atrapados en un misterioso territorio tropical lleno de búnkeres, humo negro y secretos sobrenaturales.","pdfPage":43,"taboo":["Isla","Accidente","Avión"]},{"id":"D23","category":"descripcion","title":"Niños grandes","clue":"Cinco antiguos compañeros de baloncesto de infancia se reencuentran décadas después en una casa junto al lago con sus familias para pasar un fin de semana disparatado.","pdfPage":45,"taboo":["Padres","Amistad","Comedia"]},{"id":"D24","category":"descripcion","title":"Peaky Blinders","clue":"En la Birmingham de posguerra, Thomas Shelby lidera una peligrosa banda familiar reconocible por sus boinas con cuchillas cosidas en la visera.","pdfPage":47,"taboo":["Gángster","Belfast","Caballos"]},{"id":"D25","category":"descripcion","title":"Pinocho","clue":"Un anciano carpintero llamado Geppetto talla una marioneta que cobra vida gracias a un hada y sueña con convertirse en un niño de verdad.","pdfPage":49,"taboo":["Nariz","Mentira","Madera"]},{"id":"D26","category":"descripcion","title":"Prison Break","clue":"Un ingeniero se deja encerrar deliberadamente en Fox River llevando el plano del edificio escondido en la piel para rescatar a su hermano inocente.","pdfPage":51,"taboo":["Tatuajes","Fuga","Cárcel"]},{"id":"D27","category":"descripcion","title":"Ratatouille","clue":"Un pequeño roedor con un olfato extraordinario se esconde bajo el gorro de un joven torpe para cocinar en el mejor restaurante francés.","pdfPage":53,"taboo":["Ratón","Chef","París"]},{"id":"D28","category":"descripcion","title":"Rick y Morty","clue":"Un genio alcohólico y cínico arrastra a su nervioso nieto a través de dimensiones paralelas y planetas absurdos en una nave espacial casera.","pdfPage":55,"taboo":["Ciencia","Abuelo","Portales"]},{"id":"D29","category":"descripcion","title":"Sharknado","clue":"Un fenómeno meteorológico descomunal levanta miles de escualos hambrientos del océano y los hace llover sobre Los Ángeles.","pdfPage":57,"taboo":["Motosierra","Tiburón","Tornado"]},{"id":"D30","category":"descripcion","title":"Shutter Island","clue":"En 1954, un agente federal viaja a un remoto psiquiátrico rodeado de mar para investigar la extraña desaparición de una paciente.","pdfPage":59,"taboo":["Fantasma","Isla","Policía"]},{"id":"D31","category":"descripcion","title":"Siempre a tu lado Hachiko","clue":"Un profesor universitario adopta a un cachorro de raza akita que lo acompaña a diario al tren y sigue yendo al andén durante años tras su muerte.","pdfPage":61,"taboo":["Estación","Perro","Espera"]},{"id":"D32","category":"descripcion","title":"Suits","clue":"Un joven con memoria fotográfica pero sin título universitario consigue entrar en un prestigioso bufete de Manhattan junto al brillante Harvey Specter.","pdfPage":63,"taboo":["Abogado","Harvard","Traje"]},{"id":"D33","category":"descripcion","title":"The Office","clue":"Falso documental sobre el día a día de los empleados de la papelera Dunder Mifflin en Scranton, soportando las ocurrencias de Michael Scott.","pdfPage":65,"taboo":["Trabajo","Jefe","Loco"]},{"id":"D34","category":"descripcion","title":"Tom & Jerry","clue":"Clásica serie animada donde un gato gris intenta atrapar sin éxito a un astuto ratón marrón en una guerra doméstica interminable.","pdfPage":67,"taboo":["Persecución","Dibujos","Trampa"]},{"id":"D35","category":"descripcion","title":"Troya","clue":"Tras el rapto de la bella Helena por el príncipe Paris, el ejército griego asedia durante diez años una ciudad amurallada liderado por héroes mitológicos.","pdfPage":69,"taboo":["Caballo","Espada","Aquiles"]},{"id":"D36","category":"descripcion","title":"Daredevil","clue":"Matt Murdock ejerce de abogado en Hell's Kitchen de día y, pese a haber perdido la vista de niño, combate el crimen con sus sentidos hiperdesarrollados.","pdfPage":71,"taboo":["Ciego","Noche","Superhéroe"]},{"id":"D37","category":"descripcion","title":"Heidi","clue":"Una niña huérfana y alegre se va a vivir a una cabaña en las montañas suizas junto a un anciano huraño y su rebaño de cabras.","pdfPage":73,"taboo":["Abuelo","Pedro","Alpes"]},{"id":"D38","category":"descripcion","title":"Entrenador Carter","clue":"Un estricto técnico de instituto cierra el gimnasio y suspende los partidos de su equipo invicto hasta que todos los jugadores aprueben sus exámenes.","pdfPage":75,"taboo":["Baloncesto","Motivación","Reglas"]},{"id":"D39","category":"descripcion","title":"El curioso caso de Benjamin Button","clue":"Historia fantástica de un hombre que nace con el cuerpo y las arrugas de un octogenario y va rejuveneciendo a medida que pasan los años.","pdfPage":77,"taboo":["Bebé","Envejecer","Amor"]},{"id":"D40","category":"descripcion","title":"Resacón en Las Vegas","clue":"Tres amigos despiertan en una suite destrozada de Nevada tras una despedida de soltero sin recordar nada y sin rastro del novio desaparecido.","pdfPage":79,"taboo":["Drogas","Tigre","Boda"]},{"id":"D41","category":"descripcion","title":"Descifrando enigma","clue":"El matemático británico Alan Turing lidera un equipo secreto en Bletchley Park para romper las comunicaciones cifradas alemanas con su máquina.","pdfPage":81,"taboo":["Código","Nazis","Guerra"]},{"id":"D42","category":"descripcion","title":"El dictador","clue":"Aladeen, excéntrico tirano de la república ficticia de Wadiya, viaja a Nueva York y acaba perdiendo su barba y el poder por culpa de un doble.","pdfPage":83,"taboo":["Misil","Árabe","Presidente"]},{"id":"D43","category":"descripcion","title":"Men in Black","clue":"Dos agentes vestidos de traje oscuro y gafas de sol forman parte de una agencia secreta que vigila a los seres de otros planetas que viven en la Tierra.","pdfPage":85,"taboo":["Alienígenas","Policía","Will Smith"]},{"id":"D44","category":"descripcion","title":"Deadpool","clue":"Un mercenario bocazas con traje rojo y factor curativo se dedica a romper la cuarta pared mientras busca venganza contra quien lo desfiguró.","pdfPage":87,"taboo":["Inmortal","Superhéroe","Humor"]},{"id":"D45","category":"descripcion","title":"Superman","clue":"Un bebé enviado desde un planeta moribundo crece en Kansas con fuerza sobrehumana, capa roja y la identidad secreta de Clark Kent.","pdfPage":89,"taboo":["Kryptonita","Periodista","Volar"]},{"id":"D46","category":"descripcion","title":"Mamma Mia!","clue":"Una joven a punto de casarse en una isla mediterránea invita en secreto a los tres antiguos novios de su madre para descubrir quién es su padre.","pdfPage":91,"taboo":["Musical","ABBA","Grecia"]},{"id":"D47","category":"descripcion","title":"Salvar al soldado Ryan","clue":"Tras el desembarco aliado en Francia, el capitán Miller recibe la orden de cruzar las líneas enemigas para llevar a casa al último hijo vivo de una familia.","pdfPage":93,"taboo":["Guerra","Normandía","Rescate"]},{"id":"D48","category":"descripcion","title":"Crepúsculo","clue":"Bella Swan se muda al lluvioso pueblo de Forks y se enamora perdidamente de Edward Cullen, un misterioso compañero de instituto que brilla al sol.","pdfPage":95,"taboo":["Vampiro","Lobo","Inmortal"]},{"id":"D49","category":"descripcion","title":"Origen","clue":"Dom Cobb lidera un equipo de especialistas capaces de infiltrarse en el subconsciente humano para implantar una idea en la mente de un heredero.","pdfPage":97,"taboo":["Sueños","Alterar","Realidad"]},{"id":"D50","category":"descripcion","title":"In Time","clue":"En un futuro donde la gente deja de envejecer a los veinticinco años, los minutos en un reloj del brazo sustituyen a los billetes para pagar todo.","pdfPage":99,"taboo":["Tiempo","Dinero","Vida"]},{"id":"D51","category":"descripcion","title":"Mad Max","clue":"En un mundo arrasado por la escasez de agua y combustible, un solitario guerrero de la carretera ayuda a Imperator Furiosa a huir de un tirano.","pdfPage":101,"taboo":["Apocalipsis","Desierto","Gasolina"]},{"id":"D52","category":"descripcion","title":"You","clue":"Joe Goldberg es un encantador librero de Nueva York que usa las redes sociales para espiar y controlar de forma enfermiza a cada mujer de la que se enamora.","pdfPage":103,"taboo":["Bibliotecario","Asesino","Obsesión"]},{"id":"D53","category":"descripcion","title":"The Blacklist","clue":"Raymond Reddington, uno de los fugitivos más buscados del mundo, se entrega voluntariamente y ofrece atrapar a peligrosos delincuentes ocultos a cambio de hablar solo con Elizabeth Keen.","pdfPage":105,"taboo":["FBI","Mafioso","Crímenes"]},{"id":"D54","category":"descripcion","title":"El código Da Vinci","clue":"Un experto en simbología y una criptóloga francesa siguen pistas ocultas en obras renacentistas para resolver un misterio ligado al Santo Grial.","pdfPage":107,"taboo":["Louvre","Cuadros","Robo"]},{"id":"D55","category":"descripcion","title":"Love Actually","clue":"Película coral británica que entrelaza diez historias sentimentales en Londres durante las semanas previas al 25 de diciembre.","pdfPage":109,"taboo":["Amor","Humor","Navidad"]},{"id":"D56","category":"descripcion","title":"Sin límites","clue":"Un novelista bloqueado y arruinado prueba una misteriosa pastilla transparente llamada NZT que desbloquea el cien por cien de su capacidad mental.","pdfPage":111,"taboo":["Droga","Cerebro","Escritor"]},{"id":"D57","category":"descripcion","title":"Los ángeles de Charlie","clue":"Un trío de agentes secretas expertas en artes marciales y disfraces recibe misiones peligrosas por altavoz de un millonario al que nunca ven.","pdfPage":113,"taboo":["Policías","Tres","Chicas"]},{"id":"F01","category":"frase","title":"300","clue":"«Esto es Esparta»","pdfPage":115},{"id":"F02","category":"frase","title":"El club de los poetas muertos","clue":"«Oh capitán, mi capitán»","pdfPage":117},{"id":"F03","category":"frase","title":"El padrino","clue":"«Voy a hacerle una oferta que no podrá rechazar»","pdfPage":119},{"id":"F04","category":"frase","title":"El rey león","clue":"«Hakuna matata, vive y deja vivir»","pdfPage":121},{"id":"F05","category":"frase","title":"Equipo A","clue":"«Me gusta que los planes salgan bien»","pdfPage":123},{"id":"F06","category":"frase","title":"Forrest Gump","clue":"«La vida es como una caja de bombones»","pdfPage":125},{"id":"F07","category":"frase","title":"Gladiator","clue":"«Mi nombre es Máximo Décimo Meridio, comandante de los ejércitos del norte»","pdfPage":127},{"id":"F08","category":"frase","title":"Gran Torino","clue":"«¿Qué tramáis, morenos?»","pdfPage":129},{"id":"F09","category":"frase","title":"Guardianes de la galaxia","clue":"«Yo soy, Groot»","pdfPage":131},{"id":"F10","category":"frase","title":"Verano azul","clue":"«Del barco de chanquete no nos moverán»","pdfPage":133},{"id":"F11","category":"frase","title":"James Bond","clue":"«Martini agitado, no mezclado»","pdfPage":135},{"id":"F12","category":"frase","title":"Juego de tronos","clue":"«Un ___ siempre paga sus deudas»","pdfPage":137},{"id":"F13","category":"frase","title":"Karate Kid","clue":"«Dar cera, pulir cera»","pdfPage":139},{"id":"F14","category":"frase","title":"Kuzco el emperador","clue":"«¡Tira de la palanca, Kronk!»","pdfPage":141},{"id":"F15","category":"frase","title":"Los Simpson","clue":"«Multiplícate por 0»","pdfPage":143},{"id":"F16","category":"frase","title":"El mago de Oz","clue":"«Sigue el camino de baldosas amarillas»","pdfPage":145},{"id":"F17","category":"frase","title":"Mary Poppins","clue":"«Supercalifragilisticoexpialidoso»","pdfPage":147},{"id":"F18","category":"frase","title":"Mazinger Z","clue":"«¡Puños fuera!»","pdfPage":149},{"id":"F19","category":"frase","title":"Narcos","clue":"«Plata o plomo»","pdfPage":151},{"id":"F20","category":"frase","title":"Piratas del Caribe","clue":"«Hoy será el día en el que casi capturáis al Capitán ___»","pdfPage":153},{"id":"F21","category":"frase","title":"Pulp Fiction","clue":"«¿Sabes cómo llaman al cuarto de libra con queso en París?»","pdfPage":155},{"id":"F22","category":"frase","title":"Regreso al futuro","clue":"«Qué pasa McFly, ¿eres un gallina?»","pdfPage":157},{"id":"F23","category":"frase","title":"Sherlock Holmes","clue":"«Elemental, mi querido ____»","pdfPage":159},{"id":"F24","category":"frase","title":"Shrek","clue":"«Las cebollas tienen capas, los ogros tenemos capas»","pdfPage":161},{"id":"F25","category":"frase","title":"Solo en casa","clue":"«¿No sabéis que un niño siempre gana a dos idiotas?»","pdfPage":163},{"id":"F26","category":"frase","title":"Stranger Things","clue":"«Los amigos nunca mienten»","pdfPage":165},{"id":"F27","category":"frase","title":"Star Wars","clue":"«Que la fuerza te acompañe»","pdfPage":167},{"id":"F28","category":"frase","title":"Super salidos","clue":"«McLovin»","pdfPage":169},{"id":"F29","category":"frase","title":"Taxi Driver","clue":"«¿Me estás mirando a mí?»","pdfPage":171},{"id":"F30","category":"frase","title":"Terminator","clue":"«Sayonara ____»","pdfPage":173},{"id":"F31","category":"frase","title":"The Big Bang Theory","clue":"«Zas, en toda la boca»","pdfPage":175},{"id":"F32","category":"frase","title":"The Wire","clue":"«Cuanto más grande es la mentira, más se la tragan»","pdfPage":177},{"id":"F33","category":"frase","title":"Titanic","clue":"«Píntame como a una de tus chicas francesas»","pdfPage":179},{"id":"F34","category":"frase","title":"Toy Story","clue":"«Hay una serpiente en mi bota»","pdfPage":181},{"id":"F35","category":"frase","title":"Cosas de casa","clue":"«¿He sido yo?»","pdfPage":183},{"id":"F36","category":"frase","title":"Wall-e","clue":"«Evaaaa»","pdfPage":185},{"id":"F37","category":"frase","title":"Buscando a Nemo","clue":"«Sigue nadando, sigue nadando»","pdfPage":187},{"id":"F38","category":"frase","title":"Apocalypse Now","clue":"«Me encanta el olor a napalm por la mañana»","pdfPage":189},{"id":"F39","category":"frase","title":"Casablanca","clue":"«Siempre nos quedará París»","pdfPage":191},{"id":"F40","category":"frase","title":"El sexto sentido","clue":"«En ocasiones veo muertos»","pdfPage":193},{"id":"F41","category":"frase","title":"Scarface","clue":"«¡Di hola a mi pequeño amigo!»","pdfPage":195},{"id":"F42","category":"frase","title":"Spiderman","clue":"«Un gran poder conlleva una gran responsabilidad»","pdfPage":197},{"id":"F43","category":"frase","title":"El cabo del miedo","clue":"«Abogadooo, sal ratita, quiero verte la colita»","pdfPage":199},{"id":"F44","category":"frase","title":"Cómo conocí a vuestra madre","clue":"«¿Conoces a Ted?»","pdfPage":201},{"id":"F45","category":"frase","title":"Lo que el viento se llevó","clue":"«A dios pongo por testigo que nunca más volveré a pasar hambre»","pdfPage":203},{"id":"F46","category":"frase","title":"Los puentes de Madison","clue":"«Parece que todo lo que he hecho en mi vida me ha llevado a ti»","pdfPage":205},{"id":"F47","category":"frase","title":"El niño del pijama de rayas","clue":"«Se supone que no debemos ser amigos, tenemos que ser enemigos»","pdfPage":207},{"id":"F48","category":"frase","title":"En busca de la felicidad","clue":"«Nunca dejes que nadie te diga que no puedes hacer algo»","pdfPage":209},{"id":"F49","category":"frase","title":"Top Gun","clue":"«Tengo la necesidad... ¡la necesidad de velocidad!»","pdfPage":211},{"id":"F50","category":"frase","title":"Rambo","clue":"«No siento las piernas»","pdfPage":213},{"id":"F51","category":"frase","title":"House of Cards","clue":"«La democracia está tan sobrevalorada»","pdfPage":215},{"id":"F52","category":"frase","title":"La historia interminable","clue":"«Artax, por favor. No dejes que la tristeza del pantano te lleve»","pdfPage":217},{"id":"F53","category":"frase","title":"Kill Bill","clue":"«La venganza es un plato que se sirve mejor frío»","pdfPage":219},{"id":"F54","category":"frase","title":"El coche fantástico","clue":"«¡KITT, te necesito!»","pdfPage":221},{"id":"F55","category":"frase","title":"Blade Runner","clue":"«Todos esos momentos se perderán en el tiempo como lágrimas en la lluvia»","pdfPage":223},{"id":"F56","category":"frase","title":"Tiburón","clue":"«Vamos a necesitar un barco más grande»","pdfPage":225},{"id":"F57","category":"frase","title":"El show de Truman","clue":"«Buenos días... y por si no volvemos a vernos: buenos días, buenas tardes y buenas noches»","pdfPage":227},{"id":"F58","category":"frase","title":"Frankenstein","clue":"«¡Está vivo!»","pdfPage":229},{"id":"F59","category":"frase","title":"Hacia rutas salvajes","clue":"«La felicidad solo es real cuando es compartida»","pdfPage":231},{"id":"E01","category":"emotes","title":"Alicia en el país de las maravillas","clue":"🎩 🐰 🃏","pdfPage":233},{"id":"E02","category":"emotes","title":"Apolo 13","clue":"🚨 🚀 🌙","pdfPage":235},{"id":"E03","category":"emotes","title":"Barbie","clue":"💅 🎀 👱‍♀️","pdfPage":237},{"id":"E04","category":"emotes","title":"Breaking Bad","clue":"🚐 👨‍🔬 💊","pdfPage":239},{"id":"E05","category":"emotes","title":"Carrie","clue":"🩸 🐷 💃","pdfPage":241},{"id":"E06","category":"emotes","title":"Cars","clue":"🏁 ⚡ 🚗","pdfPage":243},{"id":"E07","category":"emotes","title":"Cazafantasmas","clue":"🚐 🚫 👻","pdfPage":245},{"id":"E08","category":"emotes","title":"Charlie y la fábrica de chocolate","clue":"👴 🍫 🏭","pdfPage":247},{"id":"E09","category":"emotes","title":"Desayuno con diamantes","clue":"💎 🥐 🧃","pdfPage":249},{"id":"E10","category":"emotes","title":"E.T.","clue":"🏠 👆 👽","pdfPage":251},{"id":"E11","category":"emotes","title":"El exorcista","clue":"✝️ 😈 👧","pdfPage":253},{"id":"E12","category":"emotes","title":"El increíble Hulk","clue":"💪 👨‍🔬 🧪","pdfPage":255},{"id":"E13","category":"emotes","title":"El indomable Will Hunting","clue":"🧮 🧠 🧹","pdfPage":257},{"id":"E14","category":"emotes","title":"El resplandor","clue":"🩸 🛗 🚲","pdfPage":259},{"id":"E15","category":"emotes","title":"El señor de los anillos","clue":"👁️ 🌋 💍","pdfPage":261},{"id":"E16","category":"emotes","title":"Frozen","clue":"⛄ 👑 👸","pdfPage":263},{"id":"E17","category":"emotes","title":"Green Book","clue":"🚫 🎹 🤵🏾","pdfPage":265},{"id":"E18","category":"emotes","title":"Gremlins","clue":"💡 💧 🚫","pdfPage":267},{"id":"E19","category":"emotes","title":"Ice Age","clue":"🧊 🌍 🐿️","pdfPage":269},{"id":"E20","category":"emotes","title":"Jumanji","clue":"🦏 🎲 ♟️","pdfPage":271},{"id":"E21","category":"emotes","title":"Kung Fu Panda","clue":"🐉 🥋 🐼","pdfPage":273},{"id":"E22","category":"emotes","title":"La casa de papel","clue":"👨‍🏫 🔫 🏦","pdfPage":275},{"id":"E23","category":"emotes","title":"Los Increíbles","clue":"🪑 📌 🦸","pdfPage":277},{"id":"E24","category":"emotes","title":"Los Soprano","clue":"🦆 🏊 🕵️","pdfPage":279},{"id":"E25","category":"emotes","title":"Matrix","clue":"🔵 💊 🔴","pdfPage":281},{"id":"E26","category":"emotes","title":"Moneyball","clue":"💵 📈 ⚾","pdfPage":283},{"id":"E27","category":"emotes","title":"Las crónicas de Narnia","clue":"🦁 🚪 👦","pdfPage":285},{"id":"E28","category":"emotes","title":"Náufrago","clue":"🏝️ 🏐 🧔","pdfPage":287},{"id":"E29","category":"emotes","title":"Noche en el museo","clue":"🏛️ 🦖 🌙","pdfPage":289},{"id":"E30","category":"emotes","title":"Oliver y Benji","clue":"♾️ 🏃 ⚽","pdfPage":291},{"id":"E31","category":"emotes","title":"Pearl Harbor","clue":"🇺🇸 💣 🇯🇵","pdfPage":293},{"id":"E32","category":"emotes","title":"El planeta de los simios","clue":"🗽 🌍 🦧","pdfPage":295},{"id":"E33","category":"emotes","title":"Popeye","clue":"⚓ 💪 🥬","pdfPage":297},{"id":"E34","category":"emotes","title":"Proyecto X","clue":"🎉 🏠 🔥","pdfPage":299},{"id":"E35","category":"emotes","title":"Psicosis","clue":"🔪 🚿 👩","pdfPage":301},{"id":"E36","category":"emotes","title":"Scooby-Doo","clue":"👻 🐕 🚐","pdfPage":303},{"id":"E37","category":"emotes","title":"Scream","clue":"🔪 💀 ☎️","pdfPage":305},{"id":"E38","category":"emotes","title":"Spiderman","clue":"📰 🕷️ 🧪","pdfPage":307},{"id":"E39","category":"emotes","title":"Sully","clue":"🏙️ 🌊 ✈️","pdfPage":309},{"id":"E40","category":"emotes","title":"¿Teléfono rojo? Volamos hacia Moscú","clue":"🇷🇺 ✈️ ☎️","pdfPage":311},{"id":"E41","category":"emotes","title":"UP","clue":"🎈 🏠 ☁️","pdfPage":313},{"id":"E42","category":"emotes","title":"Zack y Cody: todos a bordo","clue":"🎒 🚢 👬","pdfPage":315},{"id":"E43","category":"emotes","title":"Tú a Londres y yo a California","clue":"🇬🇧 ⇅ 🇺🇸","pdfPage":317},{"id":"E44","category":"emotes","title":"Chucky","clue":"🔪 😈 🎎","pdfPage":319},{"id":"E45","category":"emotes","title":"Los Goonies","clue":"💰 🏴‍☠️ 🗺️","pdfPage":321},{"id":"E46","category":"emotes","title":"Space Jam","clue":"🐰 🏀 👨🏾","pdfPage":323},{"id":"E47","category":"emotes","title":"From","clue":"👨 🌙 🌲","pdfPage":325},{"id":"E48","category":"emotes","title":"Batman","clue":"🌃 🌙 🦇","pdfPage":327},{"id":"E49","category":"emotes","title":"King Kong","clue":"✈️ 🏙️ 🦍","pdfPage":329},{"id":"E50","category":"emotes","title":"El libro de la selva","clue":"🐻 👦🏽 🌳","pdfPage":331},{"id":"E51","category":"emotes","title":"Saw","clue":"🔪 🤡 🚲","pdfPage":333},{"id":"E52","category":"emotes","title":"Ted","clue":"🍺 🪩 🧸","pdfPage":335},{"id":"E53","category":"emotes","title":"Ghost Rider","clue":"⛓️ 🏍️ 💀","pdfPage":337},{"id":"E54","category":"emotes","title":"Oppenheimer","clue":"💣 🎩 👨‍🔬","pdfPage":339},{"id":"E55","category":"emotes","title":"John Wick","clue":"💀 ✏️ 🤵","pdfPage":341},{"id":"E56","category":"emotes","title":"Peter Pan","clue":"⛵ 👦 🧚","pdfPage":343},{"id":"E57","category":"emotes","title":"Star Trek","clue":"🛸 ✨ 🖖","pdfPage":345},{"id":"E58","category":"emotes","title":"The Walking Dead","clue":"🏹 🏏 🧟","pdfPage":347}];
+    const ALL_TITLES = Array.from(new Set(CARDS.map(c => c.title)));
+
+    // =========================================================================
+    // PRNG DETERMINISTA CON SEMILLA (Mulberry32) PARA "RETAR A UN AMIGO"
+    // =========================================================================
+    function hashSeed(str) {
+      let h = 2166136261 >>> 0;
+      const s = String(str || "SEED");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(a) {
+      return function() {
+        let t = (a += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, seedStr) {
+      const rng = mulberry32(hashSeed(seedStr));
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateShortSeed() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) {
+        out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return out;
+    }
+
+    function buildChallengeCode(seed, cat, mode, scoreVal, byName) {
+      const cleanName = String(byName || "Cinéfilo").replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ]/g, "").trim().slice(0, 14).replace(/\s+/g, "_");
+      return seed + "-" + cat + "-" + mode + "-" + scoreVal + "-" + (cleanName || "Amigo");
+    }
+
+    function parseChallengeCode(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      // Si pegaron una URL entera, extraer query params
+      if (text.includes("seed=")) {
+        try {
+          const u = new URL(text);
+          const seed = u.searchParams.get("seed");
+          const cat = u.searchParams.get("cat") || "all";
+          const mode = u.searchParams.get("mode") || "quiz";
+          const by = u.searchParams.get("by") || "Un amigo";
+          const targetScore = parseInt(u.searchParams.get("score") || "0", 10);
+          if (seed && CAT_NAMES[cat] && (mode === "quiz" || mode === "type")) {
+            return { seed: seed.toUpperCase().slice(0, 12), cat, mode, by: by.slice(0, 20), targetScore: isNaN(targetScore) ? 0 : targetScore };
+          }
+        } catch (_) {}
+      }
+      const parts = text.split("-");
+      if (parts.length >= 4) {
+        const seed = parts[0].toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+        const cat = CAT_NAMES[parts[1]] ? parts[1] : "all";
+        const mode = parts[2] === "type" ? "type" : "quiz";
+        const targetScore = parseInt(parts[3], 10);
+        const by = (parts.slice(4).join("-") || "Un amigo").replace(/_/g, " ").slice(0, 20);
+        if (seed.length >= 4) {
+          return { seed, cat, mode, by, targetScore: isNaN(targetScore) ? 0 : targetScore };
+        }
+      }
+      return null;
+    }
+
+    function buildChallengeUrl(seed, cat, mode, scoreVal, byName) {
+      const params = new URLSearchParams({
+        seed,
+        cat,
+        mode,
+        by: String(byName || "Cinéfilo").slice(0, 20),
+        score: String(scoreVal)
+      });
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return window.location.origin + window.location.pathname + "?" + params.toString();
+      }
+      return "https://multigamesstudio.com/?" + params.toString();
+    }
+
+    // Estado de la app
+    let selectedCategory = "all";
+    let selectedMode = "quiz";
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let activeChallenge = null; // { seed, cat, mode, by, targetScore }
+    let currentSeed = "";
+    let roundCycle = 0;
+
+    let deck = [];
+    let deckIndex = 0;
+    let currentCard = null;
+    let score = 0;
+    let attempts = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let timeLeft = DURATION_SECONDS;
+    let timerId = null;
+    let nextCardTimeout = null;
+    let dailyMemory = { day: "", count: 0 };
+    let locked = false;
+    let historyLog = [];
+    let currentNickname = "Cinéfilo";
+    let lastSharePayload = { url: "", text: "", code: "" };
+
+    const $ = id => document.getElementById(id);
+    const screenStart = $("screenStart");
+    const screenGame = $("screenGame");
+    const screenResult = $("screenResult");
+    const nicknameInput = $("nicknameInput");
+
+    function beep(freq, dur, type = "sine", vol = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function playOk() { beep(660, 0.09, "triangle", 0.09); setTimeout(() => beep(880, 0.12, "triangle", 0.09), 70); }
+    function playBad() { beep(220, 0.16, "sawtooth", 0.06); }
+    function playFinish() { beep(523, 0.12); setTimeout(() => beep(659, 0.12), 120); setTimeout(() => beep(784, 0.22), 240); }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = soundEnabled ? "🔊" : "🔇";
+      $("soundToggle").textContent = icon;
+      $("hudSoundBtn").textContent = icon;
+    }
+    $("soundToggle").addEventListener("click", toggleSound);
+    $("hudSoundBtn").addEventListener("click", toggleSound);
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function stripLeadingArticle(str) {
+      return str.replace(/^(el|la|los|las|un|una|the|a|an)\s+/i, "").trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function isTitleMatch(guessRaw, targetRaw) {
+      const g = normalizeText(guessRaw);
+      const t = normalizeText(targetRaw);
+      if (!g) return false;
+      if (g === t) return true;
+      const gNoArt = stripLeadingArticle(g);
+      const tNoArt = stripLeadingArticle(t);
+      if (gNoArt && gNoArt === tNoArt) return true;
+      const maxDist = tNoArt.length >= 9 ? 2 : (tNoArt.length >= 5 ? 1 : 0);
+      if (maxDist > 0) {
+        if (levenshtein(g, t) <= maxDist) return true;
+        if (gNoArt.length >= 4 && levenshtein(gNoArt, tNoArt) <= maxDist) return true;
+      }
+      return false;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    // Ranking local + Ranking Mundial Google Sheets
+    function getLocalRanking() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RANK);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalEntry(entry) {
+      const list = getLocalRanking();
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || (b.bestStreak || 0) - (a.bestStreak || 0));
+      try {
+        localStorage.setItem(STORAGE_KEY_RANK, JSON.stringify(list.slice(0, 50)));
+      } catch (_) {}
+      return list;
+    }
+
+    async function fetchRemoteRanking() {
+      if (!SHEETS_WEBHOOK_URL) return null;
+      try {
+        const res = await fetch(SHEETS_WEBHOOK_URL, { method: "GET" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && Array.isArray(data.ranking)) {
+          return { ranking: data.ranking, totalGames: data.totalGames || data.ranking.length };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function sendResultToSheets(entry) {
+      if (!SHEETS_WEBHOOK_URL) return false;
+      try {
+        await fetch(SHEETS_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(entry)
+        });
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function renderRankingTable(tableEl, list, limit, highlightDate) {
+      const tbody = tableEl.querySelector("tbody");
+      tbody.innerHTML = "";
+      const top = list.slice(0, limit);
+      const cols = tableEl.querySelectorAll("th").length;
+      if (top.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="' + cols + '" style="text-align:center;color:var(--muted);padding:12px;">Aún no hay partidas registradas. ¡Estrena el marcador!</td></tr>';
+        return;
+      }
+      const medals = ["🥇", "🥈", "🥉"];
+      top.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        if (highlightDate && row.date === highlightDate) tr.classList.add("me");
+        const modeLabel = row.mode === "type" ? "Escribir" : "Test";
+        tr.innerHTML =
+          '<td class="rank-num">' + (medals[idx] || (idx + 1)) + '</td>' +
+          '<td>' + escapeHtml(row.nickname) + '</td>' +
+          '<td><strong>' + row.score + '</strong></td>' +
+          '<td>' + row.accuracy + '%</td>' +
+          (cols === 5 ? '<td style="color:var(--muted);font-size:0.75rem;">' + modeLabel + '</td>' : '');
+        tbody.appendChild(tr);
+      });
+    }
+
+    function syncSelectorUI() {
+      $("categoryGroup").querySelectorAll(".chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === selectedCategory);
+        b.disabled = Boolean(activeChallenge);
+      });
+      $("modeGroup").querySelectorAll(".chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === selectedMode);
+        b.disabled = Boolean(activeChallenge);
+      });
+    }
+
+    function applyChallenge(ch) {
+      activeChallenge = ch;
+      if (ch) {
+        selectedCategory = ch.cat;
+        selectedMode = ch.mode;
+        $("challengeBanner").classList.remove("hidden");
+        $("challengeBannerText").textContent = "Reto de " + ch.by + ": supera sus " + ch.targetScore + " puntos con exactamente las mismas cartas";
+        $("challengeBannerMeta").textContent = "Categoría: " + CAT_NAMES[ch.cat] + " · Modo: " + (ch.mode === "type" ? "Escribir título" : "Tipo test") + " · Semilla: " + ch.seed;
+        $("startBtn").textContent = "⚔️ ¡Aceptar reto (60 s)!";
+      } else {
+        $("challengeBanner").classList.add("hidden");
+        $("startBtn").textContent = "🎬 ¡Empezar 60 segundos!";
+      }
+      syncSelectorUI();
+    }
+
+    $("cancelChallengeBtn").addEventListener("click", () => applyChallenge(null));
+
+    $("applyChallengeBtn").addEventListener("click", () => {
+      const parsed = parseChallengeCode($("challengeCodeInput").value);
+      if (!parsed) {
+        $("challengeCodeInput").style.borderColor = "var(--danger)";
+        setTimeout(() => { $("challengeCodeInput").style.borderColor = ""; }, 1200);
+        return;
+      }
+      $("challengeCodeInput").value = "";
+      applyChallenge(parsed);
+    });
+
+    $("categoryGroup").addEventListener("click", (e) => {
+      if (activeChallenge) return;
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      selectedCategory = btn.dataset.cat;
+      syncSelectorUI();
+    });
+
+    $("modeGroup").addEventListener("click", (e) => {
+      if (activeChallenge) return;
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      selectedMode = btn.dataset.mode;
+      syncSelectorUI();
+    });
+
+    function showScreen(target) {
+      [screenStart, screenGame, screenResult].forEach(s => s.classList.toggle("hidden", s !== target));
+      document.body.classList.toggle("playing", target === screenGame);
+      if (target !== screenGame) window.scrollTo(0, 0);
+    }
+
+    // Límite diario: cuenta al empezar la partida, también en los retos.
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+
+    function gamesPlayedToday() {
+      let saved = dailyMemory;
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_DAILY) || "null");
+        if (raw) saved = raw;
+      } catch (_) {}
+      return saved.day === todayKey() ? (Number(saved.count) || 0) : 0;
+    }
+
+    function gamesLeftToday() {
+      return Math.max(0, MAX_GAMES_PER_DAY - gamesPlayedToday());
+    }
+
+    function registerGameStart() {
+      dailyMemory = { day: todayKey(), count: gamesPlayedToday() + 1 };
+      try { localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify(dailyMemory)); } catch (_) {}
+    }
+
+    function updateLimitUI() {
+      const left = gamesLeftToday();
+      const html = left > 0
+        ? "Hoy te " + (left === 1 ? "queda 1 partida" : "quedan " + left + " partidas") + "."
+        : 'Ya has jugado tus ' + MAX_GAMES_PER_DAY + ' partidas de hoy. ¡Vuelve mañana o <a href="' + STORE_URL + '" target="_blank" rel="noopener noreferrer">llévate el juego físico</a>!';
+      $("startLimitNote").innerHTML = html;
+      $("resultLimitNote").innerHTML = html;
+      $("startBtn").disabled = left === 0;
+      $("playAgainBtn").disabled = left === 0;
+    }
+
+    function startGame(isFreshNonChallenge) {
+      if (gamesLeftToday() === 0) {
+        updateLimitUI();
+        return;
+      }
+      registerGameStart();
+      updateLimitUI();
+      clearTimeout(nextCardTimeout);
+      if (isFreshNonChallenge) applyChallenge(null);
+      const nick = nicknameInput.value.trim() || "Cinéfilo";
+      currentNickname = nick.slice(0, 20);
+      try { localStorage.setItem(STORAGE_KEY_NICK, currentNickname); } catch (_) {}
+
+      currentSeed = activeChallenge ? activeChallenge.seed : generateShortSeed();
+      roundCycle = 0;
+
+      const pool = selectedCategory === "all" ? CARDS : CARDS.filter(c => c.category === selectedCategory);
+      deck = seededShuffle(pool, currentSeed + ":deck:0");
+      deckIndex = 0;
+      score = 0;
+      attempts = 0;
+      streak = 0;
+      maxStreak = 0;
+      timeLeft = DURATION_SECONDS;
+      locked = false;
+      historyLog = [];
+
+      $("hudScore").textContent = "0";
+      $("hudStreak").textContent = "0";
+      $("hudTime").textContent = DURATION_SECONDS + "s";
+      $("timerFill").style.width = "100%";
+      $("timerFill").classList.remove("low");
+      $("feedbackBanner").textContent = "";
+      $("feedbackBanner").className = "feedback-banner";
+
+      if (activeChallenge) {
+        $("playChallengeStrip").textContent = "⚔️ Reto de " + activeChallenge.by + " · Meta: superar " + activeChallenge.targetScore + " aciertos";
+        $("playChallengeStrip").classList.remove("hidden");
+      } else {
+        $("playChallengeStrip").classList.add("hidden");
+      }
+
+      $("quizWrap").classList.toggle("hidden", selectedMode !== "quiz");
+      $("typeWrap").classList.toggle("hidden", selectedMode !== "type");
+
+      showScreen(screenGame);
+      nextCard();
+
+      const startTime = Date.now();
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        const remaining = Math.max(0, DURATION_SECONDS - elapsed);
+        timeLeft = remaining;
+        $("hudTime").textContent = Math.ceil(remaining) + "s";
+        $("timerFill").style.width = ((remaining / DURATION_SECONDS) * 100).toFixed(2) + "%";
+        $("timerFill").classList.toggle("low", remaining <= 10);
+        if (remaining <= 0) {
+          finishGame();
+        }
+      }, 100);
+    }
+
+    function nextCard() {
+      locked = false;
+      if (deckIndex >= deck.length) {
+        roundCycle++;
+        const pool = selectedCategory === "all" ? CARDS : CARDS.filter(c => c.category === selectedCategory);
+        deck = seededShuffle(pool, currentSeed + ":deck:" + roundCycle);
+        deckIndex = 0;
+      }
+      currentCard = deck[deckIndex++];
+
+      const cardEl = $("physCard");
+      cardEl.classList.remove("ok", "bad");
+      $("feedbackBanner").textContent = "";
+      $("feedbackBanner").className = "feedback-banner";
+
+      const style = DECK_STYLES[currentCard.category];
+      $("cardWavePath").setAttribute("fill", style.wave);
+      $("cardDeckTag").textContent = style.label;
+
+      const titleSlot = $("cardTitleSlot");
+      const content = $("clueContent");
+      const tabooEl = $("tabooReveal");
+      const emoteBack = $("emoteBackReveal");
+
+      tabooEl.classList.add("hidden");
+      tabooEl.innerHTML = "";
+      emoteBack.classList.add("hidden");
+      emoteBack.textContent = "";
+
+      if (currentCard.category === "emotes") {
+        titleSlot.classList.add("hidden");
+        content.innerHTML = '<div class="clue-emotes">' + escapeHtml(currentCard.clue) + '</div>';
+      } else if (currentCard.category === "descripcion") {
+        titleSlot.classList.remove("hidden");
+        titleSlot.className = "card-title-slot masked";
+        titleSlot.style.color = style.dark;
+        titleSlot.textContent = "¿Qué película o serie es?";
+        content.innerHTML = '<div class="clue-desc">' + escapeHtml(currentCard.clue) + '</div>';
+      } else {
+        titleSlot.classList.remove("hidden");
+        titleSlot.className = "card-title-slot masked";
+        titleSlot.style.color = style.dark;
+        titleSlot.textContent = "¿De qué película o serie es esta frase?";
+        content.innerHTML = '<div class="clue-quote">' + escapeHtml(currentCard.clue) + '</div>';
+      }
+
+      if (selectedMode === "quiz") {
+        const optSeed = currentSeed + ":opt:" + roundCycle + ":" + currentCard.id;
+        const distractors = seededShuffle(
+          ALL_TITLES.filter(t => normalizeText(t) !== normalizeText(currentCard.title)),
+          optSeed + ":d"
+        ).slice(0, 3);
+        const options = seededShuffle([currentCard.title, ...distractors], optSeed + ":o");
+        const wrap = $("quizWrap");
+        wrap.innerHTML = "";
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => handleQuizChoice(opt, btn));
+          wrap.appendChild(btn);
+        });
+      } else {
+        const input = $("answerInput");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function recordOutcome(status, clickedBtn) {
+      locked = true;
+      attempts++;
+      const cardEl = $("physCard");
+      const fb = $("feedbackBanner");
+      const style = DECK_STYLES[currentCard.category];
+
+      if (currentCard.category === "emotes") {
+        const emoteBack = $("emoteBackReveal");
+        emoteBack.textContent = currentCard.title;
+        emoteBack.classList.remove("hidden");
+      } else {
+        const titleSlot = $("cardTitleSlot");
+        titleSlot.className = "card-title-slot";
+        titleSlot.style.color = style.dark;
+        titleSlot.textContent = currentCard.title;
+        if (currentCard.category === "descripcion" && Array.isArray(currentCard.taboo)) {
+          const tabooEl = $("tabooReveal");
+          tabooEl.innerHTML = '<span>Prohibidas:</span>' +
+            currentCard.taboo.map(w => '<span class="taboo-pill">' + escapeHtml(w) + '</span>').join("");
+          tabooEl.classList.remove("hidden");
+        }
+      }
+
+      if (status === "ok") {
+        score++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        playOk();
+        cardEl.classList.add("ok");
+        fb.className = "feedback-banner ok";
+        fb.textContent = "✅ ¡Correcto!";
+        if (clickedBtn) clickedBtn.classList.add("correct");
+      } else {
+        streak = 0;
+        playBad();
+        cardEl.classList.add("bad");
+        fb.className = "feedback-banner bad";
+        fb.textContent = (status === "skip" ? "⏭️ Saltada · Era: " : "❌ Era: ") + currentCard.title;
+        if (clickedBtn) clickedBtn.classList.add("wrong");
+        if (selectedMode === "quiz") {
+          $("quizWrap").querySelectorAll(".opt-btn").forEach(b => {
+            if (b.textContent === currentCard.title) b.classList.add("correct");
+          });
+        }
+      }
+
+      if (selectedMode === "quiz") {
+        $("quizWrap").querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      }
+
+      $("hudScore").textContent = String(score);
+      $("hudStreak").textContent = streak >= 3 ? streak + " 🔥" : String(streak);
+      historyLog.push({ status, title: currentCard.title, clue: currentCard.clue, category: currentCard.category });
+
+      nextCardTimeout = setTimeout(() => {
+        if (timeLeft > 0 && !screenGame.classList.contains("hidden")) {
+          nextCard();
+        }
+      }, status === "ok" ? 540 : 920);
+    }
+
+    function handleQuizChoice(choice, btn) {
+      if (locked) return;
+      recordOutcome(choice === currentCard.title ? "ok" : "wrong", btn);
+    }
+
+    function handleTypedSubmit() {
+      if (locked) return;
+      const val = $("answerInput").value.trim();
+      if (!val) return;
+      recordOutcome(isTitleMatch(val, currentCard.title) ? "ok" : "wrong", null);
+    }
+
+    $("submitAnswerBtn").addEventListener("click", handleTypedSubmit);
+    $("answerInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleTypedSubmit();
+      }
+    });
+
+    $("skipBtn").addEventListener("click", () => {
+      if (locked) return;
+      recordOutcome("skip", null);
+    });
+
+    $("quitBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      clearTimeout(nextCardTimeout);
+      showScreen(screenStart);
+      refreshStartRanking();
+    });
+
+    async function finishGame() {
+      clearInterval(timerId);
+      playFinish();
+
+      const accuracy = attempts > 0 ? Math.round((score / attempts) * 100) : 0;
+      const nowIso = new Date().toISOString();
+      const entry = {
+        date: nowIso,
+        nickname: currentNickname,
+        score,
+        hits: score,
+        accuracy,
+        bestStreak: maxStreak,
+        category: selectedCategory,
+        mode: selectedMode,
+        seed: currentSeed
+      };
+
+      const localList = saveLocalEntry(entry);
+
+      // Veredicto si era un reto
+      const duelEl = $("duelVerdict");
+      if (activeChallenge) {
+        const diff = score - activeChallenge.targetScore;
+        duelEl.classList.remove("hidden", "win", "tie", "lose");
+        if (diff > 0) {
+          duelEl.classList.add("win");
+          duelEl.textContent = "🏆 ¡Le has ganado a " + activeChallenge.by + " por +" + diff + " punto" + (diff === 1 ? "" : "s") + "! (" + score + " vs " + activeChallenge.targetScore + ")";
+        } else if (diff === 0) {
+          duelEl.classList.add("tie");
+          duelEl.textContent = "🤝 ¡Empate exacto con " + activeChallenge.by + "! (" + score + " puntos con las mismas cartas)";
+        } else {
+          const need = Math.abs(diff);
+          duelEl.classList.add("lose");
+          duelEl.textContent = "🔥 Te faltaron " + need + " punto" + (need === 1 ? "" : "s") + " para empatar a " + activeChallenge.by + " (" + score + " vs " + activeChallenge.targetScore + ")";
+        }
+      } else {
+        duelEl.classList.add("hidden");
+      }
+
+      $("resNick").textContent = currentNickname;
+      $("resScore").textContent = String(score);
+      $("resAccuracy").textContent = accuracy + "%";
+      $("resStreak").textContent = String(maxStreak);
+      $("resTotal").textContent = String(attempts);
+
+      // Preparar enlace y código de reto para compartir
+      const challengeUrl = buildChallengeUrl(currentSeed, selectedCategory, selectedMode, score, currentNickname);
+      const challengeCode = buildChallengeCode(currentSeed, selectedCategory, selectedMode, score, currentNickname);
+      const shareText = "He sacado " + score + " puntos en 1 minuto en Taquillazosss 🎬🔥 ¿Me superas con exactamente las mismas cartas? 👉 " + challengeUrl;
+      lastSharePayload = { url: challengeUrl, text: shareText, code: challengeCode };
+      $("whatsappShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+      $("seedCodePill").textContent = "Código de reto: " + challengeCode;
+      $("copyFeedback").textContent = "";
+
+      renderRankingTable($("resultRankTable"), localList, 10, nowIso);
+      $("globalPosBanner").classList.add("hidden");
+
+      const histEl = $("historyList");
+      histEl.innerHTML = "";
+      if (historyLog.length === 0) {
+        histEl.innerHTML = '<div class="history-item"><span style="color:var(--muted);">No llegaste a responder ninguna carta.</span></div>';
+      } else {
+        historyLog.forEach(item => {
+          const icon = item.status === "ok" ? "✅" : (item.status === "skip" ? "⏭️" : "❌");
+          const div = document.createElement("div");
+          div.className = "history-item";
+          div.innerHTML = '<span>' + icon + ' <strong>' + escapeHtml(item.title) + '</strong></span><span class="clue-mini">' + escapeHtml(item.clue) + '</span>';
+          histEl.appendChild(div);
+        });
+      }
+
+      showScreen(screenResult);
+
+      if (SHEETS_WEBHOOK_URL) {
+        $("resSyncStatus").textContent = "🌍 Enviando al Ranking Mundial...";
+        const ok = await sendResultToSheets(entry);
+        $("resSyncStatus").textContent = ok ? "🌍 Ranking Mundial en vivo" : "Ranking local (dispositivo)";
+        $("syncNote").textContent = ok ? "Tu marca ya está en el Ranking Mundial de Multigames Studio." : "Sin conexión con el servidor; guardado en este dispositivo.";
+        const remote = await fetchRemoteRanking();
+        if (remote && remote.ranking.length > 0) {
+          renderRankingTable($("resultRankTable"), remote.ranking, 10, nowIso);
+          const posIdx = remote.ranking.findIndex(r => r.date === nowIso && r.nickname === currentNickname);
+          if (posIdx >= 0) {
+            $("globalPosBanner").textContent = "🌍 Tu posición mundial: #" + (posIdx + 1) + " de " + remote.totalGames + " partidas";
+            $("globalPosBanner").classList.remove("hidden");
+          }
+        }
+      } else {
+        $("resSyncStatus").textContent = "Ranking local (dispositivo)";
+        $("syncNote").textContent = "Ranking guardado en este dispositivo.";
+      }
+    }
+
+    async function copyText(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+        $("copyFeedback").textContent = okMsg;
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        $("copyFeedback").textContent = okMsg;
+      }
+      setTimeout(() => { $("copyFeedback").textContent = ""; }, 3000);
+    }
+
+    $("challengeShareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Reto Taquillazosss · Multigames Studio",
+            text: "He sacado " + score + " puntos en 1 minuto en Taquillazosss 🎬🔥 ¿Me superas con exactamente las mismas cartas?",
+            url: lastSharePayload.url
+          });
+          return;
+        } catch (_) {}
+      }
+      copyText(lastSharePayload.text, "✅ ¡Mensaje y enlace de reto copiados! Pégalo en WhatsApp o donde quieras.");
+    });
+
+    $("copyChallengeBtn").addEventListener("click", () => {
+      copyText(lastSharePayload.text, "✅ ¡Enlace y texto de reto copiados!");
+    });
+
+    $("startBtn").addEventListener("click", () => startGame(false));
+    $("playAgainBtn").addEventListener("click", () => startGame(true));
+    $("backHomeBtn").addEventListener("click", () => {
+      showScreen(screenStart);
+      refreshStartRanking();
+    });
+
+    async function refreshStartRanking() {
+      const localList = getLocalRanking();
+      renderRankingTable($("startRankTable"), localList, 5, null);
+      if (SHEETS_WEBHOOK_URL) {
+        $("rankingSourceBadge").textContent = "🌍 Cargando Mundial...";
+        const remote = await fetchRemoteRanking();
+        if (remote) {
+          $("rankingSourceBadge").textContent = "🌍 Ranking Mundial en vivo";
+          renderRankingTable($("startRankTable"), remote.ranking, 5, null);
+          return;
+        }
+      }
+      $("rankingSourceBadge").textContent = "Ranking local (dispositivo)";
+    }
+
+    // Leer parámetros de reto de la URL (?seed=...&cat=...&mode=...&by=...&score=...)
+    try {
+      const savedNick = localStorage.getItem(STORAGE_KEY_NICK);
+      if (savedNick) nicknameInput.value = savedNick;
+    } catch (_) {}
+
+    if (window.location.search && window.location.search.includes("seed=")) {
+      const fromUrl = parseChallengeCode(window.location.href);
+      if (fromUrl) applyChallenge(fromUrl);
+    }
+
+    // Si la pestaña queda abierta de un día para otro, renovar las partidas.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateLimitUI(); });
+    updateLimitUI();
+    refreshStartRanking();
+  </script>
+</body>
+</html>
