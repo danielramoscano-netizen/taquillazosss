@@ -6,30 +6,32 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0f0b15" />
+  <meta name="theme-color" content="#4a6398" />
   <title>Taquillazosss · Contrarreloj 1 Minuto | Multigames Studio</title>
   <meta name="description" content="¿Cuántas películas y series aciertas en 60 segundos? Juega gratis a la demo online de Taquillazosss y reta a tus amigos." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Multigames Studio" />
   <meta property="og:title" content="Taquillazosss · ¿Cuántas películas aciertas en 1 minuto?" />
   <meta property="og:description" content="Emotes, descripciones y frases míticas. Juega gratis y reta a tus amigos con las mismas cartas." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e11d48'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e11d48'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='122' font-size='96' text-anchor='middle'%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/icono.png" />
+  <link rel="apple-touch-icon" href="assets/icono.png" />
   <style>
     :root {
-      --bg: #0f0b15;
-      --bg-card: #1a1324;
-      --bg-elev: #241b33;
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #faf7ff;
-      --muted: #b8adc9;
-      --red: #e11d48;
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.16);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.18);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.18);
+      /* Marca: azul papel del banner, crema de las cartas y azul MG Studio */
+      --bg: #4a6398;
+      --bg-card: #fbf3e7;
+      --bg-elev: #ffffff;
+      --border: rgba(18, 63, 114, 0.18);
+      --text: #123f72;
+      --muted: #55688a;
+      --navy: #123f72;
+      --cream: #fbf8f1;
+      --accent: #202fb4;
+      --accent-soft: #e2e7fa;
+      --green: #2c7a48;
+      --green-soft: #dcefdc;
+      --danger: #b83227;
+      --danger-soft: #fbe0da;
       /* Colores exactos de las cartas físicas del PDF */
       --paper: #faf7eb;
       --ink: #1d1d1c;
@@ -39,8 +41,8 @@
       --frase-dark: #547d96;
       --emote-wave: #f6c38e;
       --emote-dark: #d29056;
-      --radius: 18px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 20px;
+      --font: "Avenir Next", "Nunito", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -54,12 +56,18 @@
       min-height: 100dvh;
       font-family: var(--font);
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% 8%, rgba(225, 29, 72, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.15), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(143, 201, 229, 0.12), transparent 45%),
-        var(--bg);
       overscroll-behavior-y: none;
+    }
+
+    html { background: var(--bg); }
+
+    /* Fondo de papel fijo (en capa propia: iOS no soporta bien background-attachment) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg) url("assets/fondo-papel.jpg") center / cover no-repeat;
     }
 
     body {
@@ -73,6 +81,8 @@
       overflow: hidden;
       padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
     }
+
+    button, input { font-family: inherit; }
 
     button, input, a {
       touch-action: manipulation;
@@ -104,39 +114,11 @@
       display: none;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--red), var(--gold));
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.18rem;
-      letter-spacing: 0.02em;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
+    .brand-bar { position: relative; flex-direction: column; gap: 14px; padding: 10px 0 8px; }
+    .brand-bar h1 { margin: 0; line-height: 0; width: 100%; text-align: center; }
+    .logo-mg { width: 118px; height: auto; display: block; }
+    .logo-taq { width: min(100%, 330px); height: auto; }
+    .brand-bar .icon-btn { position: absolute; top: 10px; right: 0; }
 
     .icon-btn {
       border: 1px solid var(--border);
@@ -158,15 +140,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 32px rgba(15, 30, 70, 0.32);
     }
+
+    :focus-visible { outline: 3px solid var(--emote-wave); outline-offset: 2px; }
 
     .hidden { display: none !important; }
 
     /* BANNER DE RETO ACTIVO */
     .challenge-banner {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(245, 158, 11, 0.2));
-      border: 1.5px solid var(--gold);
+      background: #e4eef6;
+      border: 1.5px solid var(--accent);
       border-radius: 14px;
       padding: 12px 13px;
       margin-bottom: 14px;
@@ -185,11 +169,11 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--accent);
     }
     .challenge-cancel {
       border: none;
-      background: rgba(255,255,255,0.1);
+      background: #fff;
       color: var(--text);
       border-radius: 8px;
       padding: 3px 8px;
@@ -275,7 +259,7 @@
       outline: none;
       transition: border-color 0.15s;
     }
-    .text-input:focus { border-color: var(--gold); }
+    .text-input:focus { border-color: var(--accent); }
 
     .group { margin-bottom: 13px; }
 
@@ -307,8 +291,8 @@
     }
     .chip:active { transform: scale(0.98); }
     .chip.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
     .chip:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -322,9 +306,9 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: #fff;
-      background: linear-gradient(135deg, var(--red), #f97316);
+      background: var(--accent);
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.36);
+      box-shadow: 0 10px 24px rgba(18, 63, 114, 0.28);
       transition: transform 0.08s, filter 0.15s;
     }
     .primary-btn:hover { filter: brightness(1.06); }
@@ -340,7 +324,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .secondary-btn:hover { background: #2e2340; }
+    .secondary-btn:hover { background: #eef3f8; }
 
     .code-join-row {
       display: flex;
@@ -354,7 +338,7 @@
     .code-join-btn {
       border: 1.5px solid var(--border);
       background: var(--bg-elev);
-      color: var(--gold);
+      color: var(--accent);
       border-radius: 12px;
       padding: 0 13px;
       font-size: 0.82rem;
@@ -367,6 +351,9 @@
        PANTALLA DE PARTIDA: 100% MOBILE-FIRST SIN SCROLL (100dvh, UNA MANO)
        ===================================================================== */
     #screenGame {
+      background: none;
+      border: none;
+      box-shadow: none;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -430,26 +417,26 @@
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(251, 248, 241, 0.25);
       overflow: hidden;
     }
     .timer-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--gold), #f97316);
+      background: var(--emote-wave);
       border-radius: 999px;
       transition: width 0.1s linear;
     }
     .timer-fill.low {
-      background: linear-gradient(90deg, var(--danger), #fb7185);
+      background: #ff9b8a;
     }
 
     .play-challenge-strip {
       font-size: 0.72rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--accent);
       text-align: center;
-      background: var(--gold-soft);
+      background: var(--bg-card);
       border-radius: 8px;
       padding: 4px 8px;
     }
@@ -469,17 +456,17 @@
       color: var(--ink);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 0 3px transparent;
+      box-shadow: 0 5px 12px rgba(15, 30, 70, 0.35), 0 0 0 3px transparent;
       position: relative;
       transition: box-shadow 0.16s;
       display: flex;
       flex-direction: column;
     }
     .phys-card.ok {
-      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.25), 0 0 0 3px var(--green);
+      box-shadow: 0 5px 12px rgba(15, 30, 70, 0.35), 0 0 0 3px #7fd08f;
     }
     .phys-card.bad {
-      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.25), 0 0 0 3px var(--danger);
+      box-shadow: 0 5px 12px rgba(15, 30, 70, 0.35), 0 0 0 3px #ff8f7d;
     }
 
     .card-wave-wrap {
@@ -592,8 +579,8 @@
       text-align: center;
       line-height: 1.2;
     }
-    .feedback-banner.ok { color: var(--green); }
-    .feedback-banner.bad { color: #fca5a5; }
+    .feedback-banner.ok { color: #d6f5d3; }
+    .feedback-banner.bad { color: #ffe0d8; }
 
     /* ZONA INFERIOR AL ALCANCE DEL PULGAR */
     .play-controls {
@@ -626,10 +613,10 @@
       line-height: 1.2;
       transition: background 0.1s, border-color 0.1s, transform 0.06s;
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: #2d2140; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #eef3f8; }
     .opt-btn:active:not(:disabled) { transform: scale(0.985); }
-    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #dcfce7; }
-    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #fee2e2; }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #17502c; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7d1c14; }
     .opt-btn:disabled { cursor: default; }
 
     .type-row {
@@ -641,8 +628,8 @@
       border: none;
       border-radius: 12px;
       padding: 0 18px;
-      background: var(--gold);
-      color: #1a1004;
+      background: var(--accent);
+      color: #fff;
       font-weight: 900;
       font-size: 0.95rem;
       cursor: pointer;
@@ -673,17 +660,17 @@
     .duel-verdict.win {
       background: var(--green-soft);
       border: 1.5px solid var(--green);
-      color: #dcfce7;
+      color: #17502c;
     }
     .duel-verdict.tie {
-      background: var(--gold-soft);
-      border: 1.5px solid var(--gold);
-      color: #fef3c7;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: var(--navy);
     }
     .duel-verdict.lose {
       background: var(--danger-soft);
       border: 1.5px solid var(--danger);
-      color: #fee2e2;
+      color: #7d1c14;
     }
 
     .score-hero {
@@ -696,9 +683,7 @@
       font-size: 3.3rem;
       font-weight: 900;
       line-height: 1;
-      background: linear-gradient(135deg, #fde68a, var(--gold), var(--red));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
       margin: 5px 0;
     }
     .stats-row {
@@ -710,8 +695,8 @@
 
     /* CAJA PROTAGONISTA DE RETAR A UN AMIGO */
     .challenge-share-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(225, 29, 72, 0.14));
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      background: #e4eef6;
+      border: 1.5px solid var(--frase-wave);
       border-radius: 15px;
       padding: 14px;
       margin-bottom: 15px;
@@ -761,7 +746,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.75rem;
       color: var(--muted);
-      background: rgba(0, 0, 0, 0.28);
+      background: #fff;
       padding: 5px 8px;
       border-radius: 8px;
       word-break: break-all;
@@ -772,7 +757,7 @@
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--accent);
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -796,13 +781,13 @@
     }
     .rank-table td {
       padding: 8px 7px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(18, 63, 114, 0.1);
     }
     .rank-table tr.me td {
-      background: var(--gold-soft);
+      background: var(--accent-soft);
       font-weight: 800;
     }
-    .rank-num { width: 30px; font-weight: 900; color: var(--gold); }
+    .rank-num { width: 30px; font-weight: 900; color: var(--accent); }
 
     .global-pos-banner {
       font-size: 0.8rem;
@@ -852,7 +837,7 @@
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
       margin-bottom: 14px;
     }
-    .store-promo svg { display: block; width: 100%; height: 20px; }
+    .store-promo-img { display: block; width: 100%; height: auto; }
     .store-promo-body {
       padding: 10px 14px 14px;
       display: flex;
@@ -865,7 +850,7 @@
       font-weight: 900;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--emote-dark);
+      color: #96602b;
     }
     .store-promo-title {
       margin: 0;
@@ -888,12 +873,12 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--red), #f97316);
+      background: var(--accent);
       color: #fff;
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 900;
-      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.3);
+      box-shadow: 0 8px 18px rgba(18, 63, 114, 0.28);
     }
 
     .btn-row {
@@ -904,18 +889,18 @@
 
     .brand-footer {
       text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding: 2px 0 8px;
+      font-size: 0.8rem;
+      color: var(--cream);
+      padding: 6px 0 12px;
     }
     .brand-footer a {
-      color: var(--text);
+      color: inherit;
       font-weight: 700;
       text-decoration: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.25);
       padding-bottom: 1px;
     }
-    .brand-footer a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .brand-footer a:hover { border-bottom-color: currentColor; }
 
     .sync-note {
       font-size: 0.73rem;
@@ -936,13 +921,8 @@
 <body>
   <div class="app">
     <header class="brand-bar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🍿</div>
-        <div>
-          <h1>Taquillazosss</h1>
-          <span>Multigames Studio · 1 Minuto</span>
-        </div>
-      </div>
+      <a href="https://multigamesstudio.com/" target="_blank" rel="noopener noreferrer"><img class="logo-mg" src="assets/logo-mg-studio.png" width="400" height="306" alt="MG Studio" /></a>
+      <h1><img class="logo-taq" src="assets/logo-taquillazosss.png" width="900" height="221" alt="Taquillazosss" /></h1>
       <button id="soundToggle" class="icon-btn" type="button" title="Activar o silenciar sonido">🔊</button>
     </header>
 
@@ -1056,7 +1036,7 @@
           </div>
           <div class="hud-box">
             <div class="lbl">Racha</div>
-            <div class="val" id="hudStreak" style="color:var(--gold);">0</div>
+            <div class="val" id="hudStreak" style="color:var(--accent);">0</div>
           </div>
           <button id="hudSoundBtn" class="hud-sound" type="button" aria-label="Sonido">🔊</button>
         </div>
@@ -1118,7 +1098,7 @@
           </div>
           <div class="hud-box">
             <div class="lbl">Racha máx.</div>
-            <div class="val" id="resStreak" style="color:var(--gold);">0</div>
+            <div class="val" id="resStreak" style="color:var(--accent);">0</div>
           </div>
           <div class="hud-box">
             <div class="lbl">Cartas</div>
@@ -1156,9 +1136,7 @@
       <div id="historyList" class="history-list"></div>
 
       <div class="store-promo">
-        <svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L400,0 L400,15 C325,26 260,8 190,18 C115,28 50,10 0,18 Z" fill="#f6c38e" />
-        </svg>
+        <img class="store-promo-img" src="assets/juego-fisico.jpg" width="900" height="672" loading="lazy" alt="Caja del juego de mesa Taquillazosss" />
         <div class="store-promo-body">
           <div class="store-promo-tag">🎲 Edición física de mesa · Multigames Studio</div>
           <h4 class="store-promo-title">¿Te has quedado con ganas de jugarlo en mesa con amigos?</h4>
